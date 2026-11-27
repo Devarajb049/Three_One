@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>R23 CSE Syllabus – III Year</title>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --card: #fff;
+      --ink: #16202b;
+      --mute: #5b6876;
+      --line: #d9e0e7;
+      --acc: #0f5c73;
+      --accbg: #e1f0f4;
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    @media(prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #10161c;
+        --card: #18212a;
+        --ink: #e6edf3;
+        --mute: #98a6b4;
+        --line: #2b3744;
+        --acc: #6fc4db;
+        --accbg: #173540;
+        color-scheme: dark
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #10161c;
+      --card: #18212a;
+      --ink: #e6edf3;
+      --mute: #98a6b4;
+      --line: #2b3744;
+      --acc: #6fc4db;
+      --accbg: #173540;
+      color-scheme: dark
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-padding-top: 70px;
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.6 "IBM Plex Sans", system-ui, sans-serif
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Source Serif 4", Georgia, serif;
+      line-height: 1.25;
+      margin: 0
+    }
+
+    header {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 20px 16px
+    }
+
+    header h1 {
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      font-weight: 700
+    }
+
+    header p {
+      color: var(--mute);
+      margin: .4rem 0 0
+    }
+
+    nav {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 5;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line)
+    }
+
+    nav div {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 8px 20px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap
+    }
+
+    nav a {
+      color: var(--ink);
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: .88rem;
+      border: 1px solid var(--line)
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      background: var(--accbg);
+      border-color: var(--acc);
+      outline: none
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 8px 20px 60px
+    }
+
+    section {
+      margin-top: 40px
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--acc)
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      margin: 22px 0 6px;
+      font-weight: 600
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0
+    }
+
+    .meta span {
+      background: var(--accbg);
+      color: var(--acc);
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: .85rem;
+      font-weight: 500
+    }
+
+    .tw {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--card);
+      margin: 12px 0
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: .92rem;
+      min-width: 560px
+    }
+
+    th,
+    td {
+      padding: 8px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--line)
+    }
+
+    th {
+      background: var(--accbg);
+      color: var(--acc);
+      font-weight: 600
+    }
+
+    td.n,
+    th.n {
+      text-align: center
+    }
+
+    tr:last-child td {
+      border-bottom: 0
+    }
+
+    tfoot td {
+      font-weight: 600
+    }
+
+    ol,
+    ul {
+      padding-left: 1.3rem;
+      margin: 6px 0
+    }
+
+    li {
+      margin: 2px 0
+    }
+
+    .cols {
+      columns: 2 300px;
+      column-gap: 32px
+    }
+
+    .note {
+      color: var(--mute);
+      font-size: .88rem
+    }
+
+    /* units */
+    .unit {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--acc);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 12px 0
+    }
+
+    .unit h4 {
+      margin: 0 0 6px;
+      font: 600 1.02rem "Source Serif 4", Georgia, serif;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px
+    }
+
+    .unit h4 small {
+      font: 500 .8rem "IBM Plex Sans", sans-serif;
+      color: var(--mute);
+      white-space: nowrap
+    }
+
+    .unit h5 {
+      margin: 12px 0 2px;
+      font: 600 .85rem "IBM Plex Sans", sans-serif;
+      color: var(--acc)
+    }
+
+    .topics {
+      list-style: none;
+      counter-reset: t;
+      padding: 0;
+      margin: 4px 0;
+      columns: 2 280px;
+      column-gap: 28px
+    }
+
+    .topics li {
+      counter-increment: t;
+      position: relative;
+      margin: 0;
+      padding: 3px 0 3px 32px;
+      color: var(--mute);
+      font-size: .94rem;
+      line-height: 1.45;
+      break-inside: avoid
+    }
+
+    .topics li::before {
+      content: counter(t);
+      position: absolute;
+      left: 0;
+      top: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accbg);
+      color: var(--acc);
+      font: 600 .74rem/22px "IBM Plex Sans", sans-serif;
+      text-align: center
+    }
+
+    .unit p {
+      margin: 0 0 6px;
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.65
+    }
+
+    .ex {
+      font-size: .93rem;
+      color: var(--mute);
+      margin: 2px 0
+    }
+
+    details {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 14px;
+      margin: 8px 0
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+      position: relative;
+      padding-right: 24px
+    }
+
+    summary::-webkit-details-marker {
+      display: none
+    }
+
+    summary:focus-visible {
+      outline: 2px solid var(--acc)
+    }
+
+    summary::after {
+      content: "";
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      border-right: 2px solid var(--acc);
+      border-bottom: 2px solid var(--acc);
+      transform: translateY(-70%) rotate(45deg);
+      transition: transform .3s ease
+    }
+
+    details[open] summary::after {
+      transform: translateY(-30%) rotate(-135deg)
+    }
+
+    footer {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px 40px;
+      color: var(--mute);
+      font-size: .85rem
+    }
+
+    /* animation */
+    nav a,
+    .unit,
+    tbody tr,
+    details {
+      transition: background-color .2s ease, border-color .2s ease, box-shadow .25s ease, transform .25s ease
+    }
+
+    nav a:hover {
+      transform: translateY(-1px)
+    }
+
+    .unit:hover {
+      box-shadow: 0 4px 14px rgba(15, 92, 115, .12);
+      transform: translateX(3px)
+    }
+
+    tbody tr:hover td {
+      background: var(--accbg)
+    }
+
+    details:hover {
+      border-color: var(--acc)
+    }
+
+    @supports (interpolate-size:allow-keywords) {
+      :root {
+        interpolate-size: allow-keywords
+      }
+
+      details::details-content {
+        block-size: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: block-size .35s ease, opacity .35s ease, content-visibility .35s allow-discrete
+      }
+
+      details[open]::details-content {
+        block-size: auto;
+        opacity: 1
+      }
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(14px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    header {
+      animation: rise .6s cubic-bezier(.2, .7, .2, 1) both
+    }
+
+    @supports (animation-timeline:view()) {
+
+      section>h2,
+      .unit,
+      .tw {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 35%
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>R23 Curriculum – III Year, B.Tech CSE</h1>
+    <p>Dept. of Computer Science &amp; Engineering · Semester structure and course syllabi, with every unit broken into
+      its topics</p>
+  </header>
+  <nav>
+    <div id="nav"></div>
+  </nav>
+  <main>
+    <section id="structure">
+      <h2>Curriculum structure</h2>
+      <p class="note">L = Lecture, T = Tutorial, P = Practical, C = Credit</p>
+      <h3>III Year I Semester</h3>
+      <div class="tw">
+        <table id="t1"></table>
+      </div>
+      <h3>III Year II Semester</h3>
+      <div class="tw">
+        <table id="t2"></table>
+      </div>
+      <p class="note">* Domain specific workshop should be completed at the end of III Year I Semester.</p>
+    </section>
+    <section id="oe">
+      <h2>Annexure III – Open Elective I</h2>
+      <p class="note">Offered in conventional mode. Any new interdisciplinary course can be appended in future.</p>
+      <div class="tw">
+        <table id="t3"></table>
+      </div>
+    </section>
+    <div id="courses"></div>
+  </main>
+  <footer>Transcribed from the scanned R23 syllabus document (pages 8–123 of the department booklet).</footer>
+
+  <script>
+    function tbl(id, head, rows, foot, nf) {
+      var c = function (t, x, i) {return '<' + t + (i >= nf ? ' class="n"' : '') + '>' + x + '</' + t + '>'};
+      var h = '<thead><tr>' + head.map(function (x, i) {return c('th', x, i)}).join('') + '</tr></thead><tbody>';
+      rows.forEach(function (r) {h += '<tr>' + r.map(function (x, i) {return c('td', x, i)}).join('') + '</tr>'});
+      h += '</tbody>';
+      if (foot) h += '<tfoot><tr>' + foot.map(function (x, i) {return c('td', x, i)}).join('') + '</tr></tfoot>';
+      document.getElementById(id).innerHTML = h;
+    }
+    var H = ['#', 'Category', 'Code', 'Course title', 'L', 'T', 'P', 'Total', 'Credits'];
+    tbl('t1', H, [
+      [1, 'PCC', '23CSE109', 'Artificial Intelligence', 3, 0, 0, 3, 3],
+      [2, 'PCC', '23CSE110', 'Computer Networks and Internet Protocols', 3, 0, 0, 3, 3],
+      [3, 'PCC', '23CSE111', 'Automata Theory and Compiler Design', 2, 1, 0, 3, 3],
+      [4, 'ESC', '23PHY102', 'Introduction to Quantum Technologies and Applications', 3, 0, 0, 3, 3],
+      [5, 'PE', '', 'Professional Elective-I (Annexure IV)', 3, 0, 0, 3, 3],
+      [6, 'OE', '23ECE301', 'Open Elective-I: Bio-Medical Electronics', 3, 0, 0, 3, 3],
+      [7, 'PCC', '23CSE208', 'Artificial Intelligence Laboratory', 0, 0, 3, 3, 1.5],
+      [8, 'PCC', '23CSE209', 'Computer Networks and Internet Protocols Laboratory', 0, 0, 3, 3, 1.5],
+      [9, 'SEC', '23CSE603', 'Skill Enhancement Course-III: Full Stack Development II', 1, 0, 2, 3, 2],
+      [10, 'ESC', '23ECE501', 'Tinkering Laboratory', 0, 0, 2, 2, 1],
+      [11, 'PROJ', '23CSE701', 'Summer Internship I', 0, 0, 4, 4, 2]
+    ], ['', '', '', 'Total', 18, 1, 14, 33, 26], 4);
+    tbl('t2', H, [
+      [1, 'PCC', '23CSE112', 'Machine Learning', 3, 0, 0, 3, 3],
+      [2, 'PCC', '23CSE113', 'Cloud Computing', 3, 0, 0, 3, 3],
+      [3, 'PCC', '23CSE114', 'Cryptography and Network Security', 2, 1, 0, 3, 3],
+      [4, 'PE', '', 'Professional Elective-II (Annexure IV)', 3, 0, 0, 3, 3],
+      [5, 'PE', '', 'Professional Elective-III (Annexure IV)', 3, 0, 0, 3, 3],
+      [6, 'OE', '', 'Open Elective-II (Annexure III)', 3, 0, 0, 3, 3],
+      [7, 'PCC', '23CSE210', 'Machine Learning Laboratory', 0, 0, 3, 3, 1.5],
+      [8, 'PCC', '23CSE211', 'Cryptography and Network Security Laboratory', 0, 0, 3, 3, 1.5],
+      [9, 'SEC', '', 'Skill Enhancement Course-IV (Annexure VI)', 1, 0, 2, 3, 2],
+      [10, 'AUC', '23ENG901', 'Technical Paper Writing and IPR', 2, 0, 0, 2, '–'],
+      [11, 'MC', '23CSE801', 'Workshop *', 0, 0, 0, 0, 0]
+    ], ['', '', '', 'Total', 20, 1, 8, 29, 23], 4);
+    tbl('t3', ['#', 'Course code', 'Course title', 'Offered by'], [
+      [1, '23HUM301', 'Indian Knowledge System', 'Humanities'],
+      [2, '23MAT301', 'Advanced Numerical Methods', 'Mathematics'],
+      [3, '23MAT302', 'Engineering Optimization', 'Mathematics'],
+      [4, '23PHY301', 'LASER Physics and Advanced LASER Technology', 'Physics'],
+      [5, '23PHY302', 'Thin Film Technology and its Applications', 'Physics'],
+      [6, '23PHY303', 'Wastage to Sustainable Energy and Energy Systems', 'Physics'],
+      [7, '23CHE301', 'Chemistry of Polymers and its Applications', 'Chemistry'],
+      [8, '23CHE302', 'Green Chemistry and Catalysis for Sustainable Environment', 'Chemistry'],
+      [9, '23CHE303', 'Chemistry of Energy Systems', 'Chemistry'],
+      [10, '23CE301', 'Disaster Management', 'Civil'],
+      [11, '23CE302', 'Green Buildings', 'Civil'],
+      [12, '23ME301', 'Materials Science for Engineers', 'Mechanical'],
+      [13, '23ME302', 'Sustainable Energy Technologies', 'Mechanical'],
+      [14, '23EEE301', 'Electrical Safety Practices and Standards', 'EEE'],
+      [15, '23EEE302', 'Introduction to MEMS', 'EEE'],
+      [16, '23ECE301', 'Bio-Medical Electronics', 'ECE'],
+      [17, '23ECE302', 'VLSI Design', 'ECE']
+    ], null, 9);
+
+    /* ---------- course data ---------- */
+    /* unit = [title, hours, [topics], optional [[exercise heading, [items]], ...]] */
+    var C = [
+      {
+        id: 'bme', nav: 'Bio-Medical Electronics', h: '23ECE301 · Bio-Medical Electronics',
+        m: ['Open Elective-I', 'L-T-P-C: 3-0-0-3', 'Prerequisite: None'],
+        d: 'Fundamental knowledge on applications of electronics in bio-medical signal measurement and processing, bio-medical instrumentation and imaging techniques.',
+        ob: ['Acquire basic knowledge of human physiology and biological transducers.', 'Learn about bio-electrodes and bio-amplifiers used in bio-signal acquisition.', 'Understand the working principle of bio-medical measuring instruments.', 'Study various types of imaging techniques used in medicine.', 'Learn the applications of medical instrumentation in designing artificial medical aids.'],
+        u: [
+          ['Human physiology and biomedical transducers', 9, ['Introduction to human physiology', 'Biomedical transducers for measuring displacement', 'Transducers for measuring velocity', 'Transducers for measuring force', 'Transducers for measuring acceleration', 'Transducers for measuring potential', 'Transducers for measuring dissolved ions and gases']],
+          ['Bio-electrodes and amplifiers', 9, ['Introduction to bio-potential', 'Bio-electrodes', 'Typical waveforms and characteristics of ECG', 'Typical waveforms and characteristics of EMG', 'Typical waveforms and characteristics of EEG', 'Bio-potential amplifiers for ECG, EMG and EEG', 'Lead systems and recording methods']],
+          ['Biomedical measuring instruments', 9, ['Measurement of blood pressure and temperature', 'Blood flow meter', 'Cardiac output measurement', 'Respiratory measurement', 'Blood cell counter', 'Impedance plethysmography']],
+          ['Medical imaging', 9, ['X-ray', 'Computed Tomography (CT)', 'Magnetic Resonance Imaging (MRI)', 'Nuclear imaging', 'Ultrasonic imaging']],
+          ['Prostheses and aids', 9, ['Pacemakers', 'Defibrillators', 'Heart-lung machine', 'Artificial kidney', 'Aids for the handicapped', 'Safety aspects']]],
+        co: ['Understand the applications of biological transducers in the medical field.', 'Analyze the design of bio-electrodes and bio-amplifiers.', 'Apply suitable measuring instruments to measure various medical parameters.', 'Understand and test various imaging techniques used in bio-medical diagnosis.', 'Analyze the applications of artificial medical aids.'],
+        bk: ['<b>Textbooks:</b> W.F. Ganong, <i>Review of Medical Physiology</i>, 26th Ed., Tata McGraw-Hill, 2019. J.G. Webster (ed.), <i>Medical Instrumentation</i>, 3rd Ed., Wiley India, 2009.', '<b>Reference books:</b> A.M. Cook and J.G. Webster (eds.), <i>Medical Devices and Human Engineering</i>, Taylor &amp; Francis, 2014. R.S. Khandpur, <i>Handbook of Biomedical Instrumentation</i>, 2nd Ed., Tata McGraw-Hill, 2005. Leslie Cromwell, <i>Biomedical Instrumentation and Measurement</i>, Prentice-Hall, 2011.', '<b>Evaluation:</b> Assignments, Mid Term Tests, End Semester Examination.']
+      },
+
+      {
+        id: 'ai', nav: 'AI', h: '23CSE109 · Artificial Intelligence',
+        m: ['L-T-P-C: 3-0-0-3', 'Prerequisite: 23CSE104, 23MAT108'],
+        d: 'Introduces the fundamentals, methods and applications of AI, covering intelligent agent design, problem-solving techniques and decision-making in complex environments.',
+        ob: ['Study the concepts of Artificial Intelligence.', 'Learn the methods of solving problems using AI.', 'Be introduced to the concepts of Expert Systems.', 'Understand AI applications: game playing, theorem proving and machine learning.', 'Learn different knowledge representation techniques.'],
+        u: [
+          ['Introduction', 9, ['AI problems', 'Foundation of AI and history of AI', 'Intelligent agents: agents and environments', 'The concept of rationality', 'The nature of environments', 'Structure of agents', 'Problem-solving agents', 'Problem formulation']],
+          ['Solving problems by searching', 9, ['Searching for solutions', 'Uninformed search strategies: breadth first search', 'Uninformed search strategies: depth first search', 'Search with partial information (heuristic search)', 'Hill climbing', 'A* and AO* algorithms', 'Problem reduction', 'Game playing: adversarial search and games', 'Mini-max algorithm', 'Optimal decisions in multiplayer games', 'Problems in game playing', 'Alpha-beta pruning', 'Evaluation functions']],
+          ['Knowledge representation', 9, ['Knowledge representation issues', 'Predicate logic', 'Logic programming', 'Semantic nets', 'Frames and inheritance', 'Constraint propagation', 'Representing knowledge using rules', 'Rule-based deduction systems', 'Reasoning under uncertainty', 'Review of probability', 'Bayes’ probabilistic inferences', 'Dempster-Shafer theory']],
+          ['Logic concepts', 9, ['First order logic', 'Inference in first order logic', 'Propositional vs. first order inference', 'Unification and lifts', 'Forward chaining', 'Backward chaining', 'Resolution', 'Learning from observation', 'Inductive learning', 'Decision trees', 'Explanation based learning', 'Statistical learning methods', 'Reinforcement learning']],
+          ['Expert systems', 9, ['Architecture of expert systems', 'Roles of expert systems: knowledge acquisition', 'Roles of expert systems: meta knowledge and heuristics', 'Typical expert systems: MYCIN, DART, XCON', 'Expert system shells']]],
+        co: ['Describe AI foundations, agent architectures and environment types.', 'Apply search strategies to solve classical and complex problems.', 'Represent knowledge using logic and implement basic inference and planning.', 'Understand reinforcement learning and natural language applications.', 'Explain the principles of robotics and vision, and discuss AI ethics.'],
+        bk: ['<b>Textbooks:</b> Russell &amp; Norvig, <i>Artificial Intelligence: A Modern Approach</i>, 3rd Ed., Pearson, 2019. Kevin Knight, Elaine Rich &amp; Nair B., <i>Artificial Intelligence (SIE)</i>, McGraw Hill.', '<b>Reference books:</b> Poole, Mackworth &amp; Goebel, <i>Computational Intelligence: A Logical Approach</i>, OUP. G. Luger, <i>AI: Structures and Strategies for Complex Problem Solving</i>, 4th Ed., Pearson. Nilsson, <i>AI: A New Synthesis</i>, Elsevier. Saroj Kaushik, <i>Artificial Intelligence</i>, Cengage.', '<b>Online:</b> <a href="https://ai.google/">ai.google</a> · <a href="https://swayam.gov.in/nd1_noc19_me71/preview">SWAYAM course</a>', '<b>Evaluation:</b> Assignments, Mid Term Tests, End Semester Examination.']
+      },
+
+      {
+        id: 'cn', nav: 'CNIP', h: '23CSE110 · Computer Networks and Internet Protocols',
+        m: ['L-T-P-C: 3-0-0-3', 'Prerequisite: Nil'],
+        d: 'Covers network concepts, architectures and services: the data link layer, routing and addressing at the network layer, end-to-end transport with TCP/UDP, and application layer services such as email, the web and content delivery.',
+        ob: ['Understand the basic concepts of computer networks.', 'Learn the layered approach to designing computer networks.', 'Learn the network protocols used in the Internet.', 'Explain the header formats of IP, TCP and UDP.', 'Become familiar with Internet applications.', 'Understand the design issues of a computer network.'],
+        u: [
+          ['Computer networks and the Internet', 9, ['What is the Internet?', 'Network edge', 'The network core', 'Delay, loss and throughput in packet-switched networks (Textbook 2)', 'Reference models', 'Multimedia networks', 'Guided transmission media', 'Wireless transmission (Textbook 1)']],
+          ['The data link layer, access networks and LANs', 9, ['Data link layer design issues', 'Error detection and correction', 'Elementary data link protocols', 'Sliding window protocols (Textbook 1)', 'Introduction to the link layer', 'Error-detection and -correction techniques', 'Multiple access links and protocols', 'Switched local area networks', 'Link virtualization: a network as a link layer', 'Data center networking', 'A day in the life of a web page (Textbook 2)']],
+          ['The network layer', 9, ['Routing algorithms', 'Internetworking', 'The network layer in the Internet (Textbook 1)']],
+          ['The transport layer', 9, ['Connectionless transport: UDP (Textbook 2)', 'The Internet transport protocols: TCP', 'Congestion control (Textbook 1)']],
+          ['The application layer', 9, ['Principles of network applications', 'The web and HTTP', 'Electronic mail in the Internet', 'DNS – the Internet’s directory service', 'Peer-to-peer applications', 'Video streaming and content distribution networks (Textbook 2)']]],
+        co: ['Explain network types, architectures, protocols, reference models and layering.', 'Apply data link layer protocols to analyze transmission media, error handling and Ethernet.', 'Construct network layer functions: routing, addressing, congestion control, internetworking.', 'Analyze transport layer mechanisms: connections, flow/error control, congestion, sockets.', 'Distinguish application layer protocols and services: email, web architecture, content delivery.'],
+        bk: ['<b>Textbooks:</b> Tanenbaum, Feamster &amp; Wetherall, <i>Computer Networks</i>, 6th Ed., Pearson. Kurose &amp; Ross, <i>Computer Networking: A Top-Down Approach</i>, 6th Ed., Pearson, 2019.', '<b>Reference books:</b> Forouzan, <i>Data Communications and Networking</i>, 5th Ed., McGraw Hill. Zheng &amp; Akhtar, <i>Networks for Computer Scientists and Engineers</i>, Oxford, 2016.', '<b>Evaluation:</b> Assignments, Mid Term Tests, End Semester Examination.']
+      },
+
+      {
+        id: 'atcd', nav: 'ATCD', h: '23CSE111 · Automata Theory and Compiler Design',
+        m: ['L-T-P-C: 2-1-0-3', 'Prerequisite: Nil'],
+        d: 'Formal languages, automata theory and compiler design: finite automata, regular expressions, context-free grammars and pushdown automata, followed by lexical analysis, parsing, intermediate code, optimization and code generation.',
+        ob: ['Understand abstract machines; construct FA and regular expressions for regular languages and equivalent FSMs.', 'Construct pushdown automata equivalent to CFGs, build Turing machines and understand undecidability.', 'Learn the compiler phases, the lexical analyzer and top-down parsers.', 'Understand bottom-up parsers and intermediate code generation.', 'Understand code optimization and code generation.'],
+        u: [
+          ['Introduction to automata and regular expressions', 9, ['Alphabets, strings and languages', 'Chomsky hierarchy', 'Automata and grammars', 'Regular grammar and language', 'Finite automata', 'Deterministic finite automata (DFA)', 'Nondeterministic finite automata (NFA)', 'Equivalence of NFA and DFA', 'Minimization of finite automata', 'Regular expressions', 'Converting regular grammar and expression into finite automata', 'Pumping lemma for regular sets', 'Closure properties of regular sets (without proof)']],
+          ['Context free grammars and pushdown automata', 9, ['Context free language', 'Context free grammar', 'Derivation and parse tree', 'Ambiguity', 'Simplification of CFGs', 'Chomsky normal form', 'Greibach normal form', 'Pushdown automata (PDA)', 'Design of PDA', 'Equivalence of PDA and CFL/CFG']],
+          ['Turing machines and introduction to compilers', 9, ['Turing machine', 'TM model', 'Language acceptance', 'Design of Turing machine', 'Compilers', 'Phases of a compiler', 'The role of the lexical analyzer', 'Input buffering']],
+          ['Parsers and intermediate code generation', 9, ['Parser', 'Top-down parsers: recursive descent parsers', 'Top-down parsers: predictive parsers', 'Bottom-up parsers: shift-reduce parsing', 'Bottom-up parsers: LR parsers', 'Intermediate code generation: three address codes']],
+          ['Code optimization and code generation', 9, ['Peephole optimization', 'Basic blocks and flow graphs', 'DAG', 'Principles of source code optimization', 'Issues in design of code generation', 'A simple code generator']]],
+        co: ['Analyze finite automata, regular languages and formal methods.', 'Construct a PDA using a context-free grammar.', 'Design Turing machines and analyze the usage of compiler phases.', 'Apply parsing techniques on a CFG to generate a parse tree.', 'Develop intermediate representations and code optimization techniques.'],
+        bk: ['<b>Textbooks:</b> Hopcroft &amp; Ullman, <i>Introduction to Automata Theory, Languages and Computation</i>, 3/e, Pearson, 2006. Mishra &amp; Chandrasekaran, <i>Theory of Computer Science</i>, 2/e, PHI, 2007. Aho, Lam, Sethi, Ullman &amp; Bansal, <i>Compilers: Principles, Techniques, and Tools</i>, updated 2e, July 2023.', '<b>Reference books:</b> John C. Martin, <i>Introduction to Languages and Theory of Computation</i>, TMH, 2009. Sipser, <i>Introduction to Theory of Computation</i>, 2/e, Thomson, 2005. Louden, <i>Compiler Construction</i>, Thomson/Delmar Cengage, 2006. Brown, Levine &amp; Mason, <i>Lex &amp; Yacc</i>, 2nd Ed., O’Reilly. Cooper &amp; Torczon, <i>Engineering a Compiler</i>, 2nd Ed., Morgan Kaufmann, 2011.', '<b>Evaluation:</b> Assignments, Mid Term Tests, End Semester Examination.']
+      },
+
+      {
+        id: 'qt', nav: 'IQTA', h: '23PHY102 · Introduction to Quantum Technologies and Applications',
+        m: ['L-T-P-C: 3-0-0-3', 'Prerequisite: None'],
+        ob: ['Introduce fundamental quantum concepts like superposition and entanglement.', 'Understand the theoretical structure of qubits and quantum information.', 'Explore conceptual challenges in building quantum computers.', 'Explain principles of quantum communication and computing.', 'Examine real-world applications and the future of quantum technologies.'],
+        u: [
+          ['Introduction to quantum theory and technologies', 9, ['The transition from classical to quantum physics', 'Fundamental principles: superposition', 'Fundamental principles: entanglement', 'Fundamental principles: uncertainty principle', 'Fundamental principles: wave-particle duality', 'Classical vs quantum mechanics – theoretical comparison', 'Quantum states and measurement: nature of observation', 'Overview of quantum systems: electrons, photons, atoms', 'The concept of quantization: discrete energy levels', 'Why quantum? Strategic, scientific and technological significance', 'Snapshot of quantum technologies: computing, communication and sensing', 'National and global quantum missions: India, EU, USA, China']],
+          ['Theoretical structure of quantum information systems', 9, ['What is a qubit? Spin and polarization', 'Classical bits vs quantum bits', 'Quantum systems: trapped ions, superconducting circuits, photons', 'Quantum coherence and decoherence', 'Hilbert spaces, quantum states and operators', 'The role of entanglement and non-locality', 'Quantum information vs classical information', 'Philosophical implications: randomness, determinism and the observer role']],
+          ['Building a quantum computer – challenges and requirements', 9, ['What is required to build a quantum computer', 'Fragility of quantum systems: decoherence, noise and control', 'Conditions for a functional system: isolation, error management, scalability, stability', 'Why maintaining entanglement is difficult', 'Error correction as a theoretical necessity', 'Hardware platforms: superconducting circuits, trapped ions, photonics', 'Vision vs reality: what is working and what remains elusive', 'The role of quantum software']],
+          ['Quantum communication and computing – theoretical perspective', 9, ['Quantum vs classical information', 'Basics of quantum communication', 'Quantum Key Distribution (QKD)', 'Role of entanglement in communication', 'The idea of the quantum internet', 'Introduction to quantum computing', 'Quantum parallelism (many states at once)', 'Classical vs quantum gates', 'Challenges: decoherence and error correction', 'Real-world importance and future potential']],
+          ['Applications, use cases and the quantum future', 9, ['Application domains: healthcare (drug discovery)', 'Material science', 'Logistics optimization', 'Quantum sensing and precision timing', 'Industrial case studies: IBM, Google, Microsoft, PsiQuantum', 'Ethical, societal and policy considerations', 'Challenges to adoption: cost, skills, standardization', 'Emerging careers in quantum: roles, skillsets and preparation pathways', 'Educational and research landscape – India’s opportunity in the global quantum race']]],
+        co: ['Explain core quantum principles in a non-mathematical manner.', 'Compare classical and quantum information systems.', 'Identify theoretical issues in building quantum computers.', 'Discuss quantum communication and computing concepts.', 'Recognize applications, industry trends and career paths in quantum technology.'],
+        bk: ['<b>Textbooks:</b> Nielsen &amp; Chuang, <i>Quantum Computation and Quantum Information</i>, Cambridge UP, 10th Anniv. Ed., 2010. Rieffel &amp; Polak, <i>Quantum Computing: A Gentle Introduction</i>, MIT Press, 2011. Chris Bernhardt, <i>Quantum Computing for Everyone</i>, MIT Press, 2019.', '<b>Reference books:</b> McMahon, <i>Quantum Computing Explained</i>, Wiley, 2008 · Kaye, Laflamme &amp; Mosca, <i>An Introduction to Quantum Computing</i>, OUP, 2007 · Aaronson, <i>Quantum Computing Since Democritus</i>, CUP, 2013 · Alastair Rae, <i>Quantum Physics: A Beginner’s Guide</i>, Oneworld, 2005 · Susskind &amp; Friedman, <i>Quantum Mechanics: The Theoretical Minimum</i>, Basic Books, 2014 · Rosenblum &amp; Kuttner, <i>Quantum Enigma</i>, OUP, 2011 · Benenti, Casati &amp; Strini, <i>Principles of Quantum Computation and Information, Vol. I</i>, World Scientific, 2004 · K.B. Whaley et al., <i>Quantum Technologies and Industrial Applications: European Roadmap</i>, 2020 · DST, Govt. of India, <i>National Mission on Quantum Technologies &amp; Applications</i> reports, 2020 onward.', '<b>Online:</b> IBM Quantum Experience and Qiskit tutorials · Coursera – Quantum Mechanics and Quantum Computation (UC Berkeley) · edX – The Quantum Internet and Quantum Computers · YouTube – Quantum Computing for the Determined (Michael Nielsen) · Qiskit Textbook', '<b>Evaluation:</b> Assignments, Mid Term Tests and End Semester Examination.']
+      },
+
+      {
+        id: 'ailab', nav: 'AI Lab', h: '23CSE208 · Artificial Intelligence Laboratory',
+        m: ['L-T-P-C: 0-0-3-1.5', 'Prerequisite: 23CSE601'],
+        d: 'Hands-on foundations of AI: intelligent agents, search strategies and problem solving, with practical implementation of classical algorithms and AI applications such as chatbots and virtual assistants.',
+        ob: ['Study the concepts of Artificial Intelligence.', 'Learn the methods of solving problems using AI.', 'Be introduced to Expert Systems and machine learning.'],
+        exh: 'List of experiments (12 exercises for a mini-project)',
+        ex: ['Implement Breadth First Search using Python.', 'Implement the Best First Search algorithm.', 'Implement Depth First Search using Python.', 'Implement the Heuristic Search.', 'Implement A* and AO* algorithms in Python (e.g. find the shortest path).', 'Implement the Water-Jug problem using Python.', 'Implement Alpha-Beta Pruning using Python.', 'Implement the 8-Queens problem using Python.', 'Schedule a meeting among 5 busy people using Default Reasoning; output the time, place and day.', 'Implement the Unification algorithm.', 'Develop a knowledge base system of facts and rules for a specialized domain.', 'Implement 8-puzzle programs using different heuristics. Using it, play Tic-Tac-Toe; at the end display the number of nodes generated and cutoff values at each stage as a table.'],
+        co: ['Understand the mathematical and statistical perspectives of machine learning algorithms through Python.', 'Analyze the importance of visualization in data analytics solutions.', 'Derive insights using machine learning algorithms.', 'Implement and demonstrate AI and ML algorithms.', 'Evaluate different algorithms.'],
+        bk: ['<b>Textbooks:</b> Prateek Joshi, <i>Artificial Intelligence with Python</i>, Packt, 2017. Perry Xiao, <i>Artificial Intelligence Programming with Python: From Zero to Hero</i>, Wiley, 2022.', '<b>Reference books:</b> Russell &amp; Norvig, <i>AI: A Modern Approach</i>, 4th Ed., Pearson, 2020. Martin C. Brown, <i>Python: The Complete Reference</i>, 4th Ed., McGraw Hill, 2018. R. Nageswara Rao, <i>Core Python Programming</i>, Dreamtech, 2018.', '<b>Online:</b> <a href="https://onlinecourses.nptel.ac.in/noc19_cs40/preview">NPTEL cs40</a> · <a href="https://onlinecourses.nptel.ac.in/noc19_cs41/preview">NPTEL cs41</a>', '<b>Evaluation:</b> Continuous Internal Evaluation, End Semester Examination.']
+      },
+
+      {
+        id: 'cnlab', nav: 'CNIP Lab', h: '23CSE209 · Computer Networks and Internet Protocols Laboratory',
+        m: ['L-T-P-C: 0-0-3-1.5', 'Prerequisite: 23CSE205'],
+        d: 'Hands-on networking with hardware and software: configure cables, devices and interfaces; design and simulate topologies with Packet Tracer and a network simulator; build Java network applications such as chat systems and calculators; analyze real-time traffic.',
+        ob: ['Understand the working principle of various communication protocols.', 'Understand the network simulator environment and visualize a topology and its performance.', 'Analyze traffic flow and the contents of protocol frames.', 'Become familiar with Internet applications.'],
+        exh: 'List of experiments',
+        ex: ['Implement data link layer framing methods: character, character-stuffing and bit stuffing.', 'Compute CRC code for the polynomials CRC-12, CRC-16 and CRC CCIP.', 'Develop a data link layer with sliding window flow control and Go-Back-N loss recovery.', 'Implement Dijkstra’s algorithm to compute the shortest path through a network.', 'Obtain a broadcast tree for an example subnet of hosts.', 'Implement distance vector routing to obtain routing tables at each node.', 'Implement data encryption and decryption.', 'Write a congestion control program using the Leaky bucket algorithm.', 'Write a program for the frame sorting technique used in buffers.', 'Programs using Wireshark: packet capture, starting Wireshark, viewing captured traffic, analysis, statistics and filters.', 'Operating System detection using Nmap.', 'NS2 Simulator: introduction; packets dropped; packets dropped by TCP/UDP; packets dropped due to congestion; compare data rate and throughput; plot congestion for different source/destination; performance with respect to packet transmission.'],
+        co: ['Design scripts for various network simulations.', 'Design scripts for static and mobile wireless network simulation.', 'Create various algorithms for graphs.', 'Analyze traffic flow and the contents of protocol frames.', 'Construct NS2 simulators for various applications.'],
+        bk: ['<b>Textbooks:</b> Tanenbaum &amp; Wetherall, <i>Computer Networks</i>, 6th Ed., Pearson. Kurose &amp; Ross, <i>Computer Networking: A Top-Down Approach</i>, 6th Ed., Pearson, 2019. Davie &amp; Peterson, <i>Computer Networks: A Systems Approach</i>, 2019.', '<b>Reference books:</b> B.K. Mathan Nagan &amp; T. Mahalakshmi, <i>Computer Networks</i>, Charulatha, 2019. Dhumane &amp; Sakhare, <i>Computer Networks</i>, Nirali Prakashan, 2024. Forouzan, <i>Data Communications and Networking with TCP/IP Protocol Suite</i>, 6th Ed., McGraw Hill.', '<b>Evaluation:</b> Continuous Internal Evaluation and End Semester Examination.']
+      },
+
+      {
+        id: 'tink', nav: 'Tinkering Lab', h: '23ECE501 · Tinkering Laboratory',
+        m: ['L-T-P-C: 0-0-2-1', 'Listed in the III Year II Semester syllabus'],
+        d: 'A hands-on environment to explore, experiment and build prototypes that complement theory, bridging academia and industry and building entrepreneurial skills.',
+        ob: ['Encourage innovation and creativity.', 'Provide hands-on learning and impart skill development.', 'Foster collaboration and teamwork.', 'Enable interdisciplinary learning; prepare for industry and entrepreneurship.', 'Impart a problem-solving mindset.'],
+        exh: 'List of Experiments', cols: 1,
+        ex: ['Make your own parallel and series circuits using a breadboard', 'Design and 3D print a walking robot', 'Design and 3D print a rocket', 'Temperature and humidity monitoring system (DHT11 + LCD)', 'Water level detection and alert system', 'Automatic plant watering system', 'Bluetooth-based door lock system', 'Smart dustbin using ultrasonic sensor', 'Fire detection and alarm system', 'RFID-based attendance system', 'Voice-controlled devices via Google Assistant', 'Heart rate monitoring using pulse sensor', 'Soil moisture-based irrigation', 'Smart helmet for accident detection', 'Milk adulteration detection system', 'Water purification via activated carbon', 'Solar dehydrator for food drying', 'Temperature-controlled chemical reactor', 'Ethanol mini-plant using biomass', 'Smart fluid flow control (solenoid + pH sensor)', 'Portable water quality tester', 'AI crop disease detection', 'AI-based smart irrigation', 'ECG signal acquisition and plotting', 'AI-powered traffic flow prediction', 'Smart grid simulation with load monitoring', 'Smart campus indoor navigator', 'Weather station prototype', 'Firefighting robot with sensor guidance', 'Facial recognition dustbin', 'Barcode-based lab inventory system', 'Growth chamber for plants', 'Biomedical waste alert system', 'Soil classification with AI', 'Smart railway gate', 'Smart bin locator via GPS and load sensors', 'Algae-based water purifier', 'Attendance via face recognition'],
+        co: ['Apply design thinking to identify real-world problems and develop feasible solutions.', 'Demonstrate proficiency with basic tools, components and digital fabrication (Arduino, sensors, 3D printing).', 'Develop functional prototypes through iterative design, fabrication and testing.', 'Collaborate in multidisciplinary teams to brainstorm, plan and execute tinkering projects.', 'Document the process, evaluate outcomes and communicate results in oral, visual and written formats.'],
+        bk: ['<b>Reference book:</b> Massimo Banzi, <i>Make: Getting Started with Arduino</i>, Maker Media.', '<b>Online:</b> <a href="https://aim.gov.in/pdf/equipment-manual-pdf.pdf">AIM equipment manual</a> · <a href="https://atl.aim.gov.in/ATL-Equipment-Manual/">ATL equipment manual</a> · <a href="https://aim.gov.in/pdf/Level-1.pdf">Level 1</a> · <a href="https://aim.gov.in/pdf/Level-2.pdf">Level 2</a> · <a href="https://aim.gov.in/pdf/Level-3.pdf">Level 3</a>', '<b>Evaluation:</b> Continuous Internal Evaluation, Model Test and End Semester Examination.']
+      },
+
+      {
+        id: 'fsd', nav: 'FSD II', h: '23CSE603 · Full Stack Development II',
+        m: ['Skill Enhancement Course-III', 'L-T-P-C: 1-0-2-2', 'Prerequisite: 23CSE602'],
+        ob: ['Use modern JavaScript (ES6) to design dynamic web pages.', 'Build robust and responsive user interfaces with React.js.', 'Build robust backend APIs using Express.js.', 'Connect frontend (React) user interfaces with backend APIs (Express) and databases (MySQL).', 'Become familiar with GitHub for remote repository hosting and collaborative development.'],
+        u: [
+          ['Introduction to modern JavaScript and DOM', 6, ['Introduction to ES6 and modern JavaScript features', 'Linking JavaScript with HTML', 'DOM manipulation and element selection', 'JavaScript event handling and event listeners', 'Function types: declaration, expression and arrow functions', 'JavaScript scope and closures', 'JavaScript objects and arrays', 'Error handling and debugging in JavaScript'],
+            [['Lab exercises', ['Link a JavaScript file with the HTML page.', 'Select elements in an HTML page using selectors.', 'Implement event listeners.', 'Handle click events for HTML button elements.', 'Use three types of functions: function declaration, function definition and arrow functions.']]]],
+          ['Basics of React.js', 6, ['Introduction to React.js and virtual DOM', 'React functional vs class components', 'JSX syntax and expression handling', 'useState() hook for state management', 'useEffect() hook for side effects', 'Props and component communication', 'Conditional and iterative rendering', 'Form handling in React'],
+            [['Form handling in React', ['Counter button using React class components.', 'Counter button using React functional components.', 'Handle button click events in a functional component.', 'Conditionally render a component in the browser.', 'Display text using string literals.']], ['Important concepts of React.js', ['Counter button using the useState hook.', 'Fetch data from an API using the useEffect hook.', 'Two React components sharing data using props.', 'Implement forms in React.', 'Iterative rendering using the map() function.']]]],
+          ['Introduction to Git and GitHub', 6, ['Introduction to Git and version control concepts', 'Git setup and basic commands (init, add, commit, status)', 'Working with remote repositories (GitHub)', 'Branching, merging and resolving conflicts', 'Pull requests and code review process', 'Using .gitignore', 'Collaborative development and team workflow', 'Documenting projects with README and Issues'],
+            [['Setup', ['Install Git on local machine.', 'Configure Git (user name, email).', 'Create GitHub account and generate a personal access token.']], ['Basic Git workflow', ['Create a local repository using <code>git init</code>.', 'Create and add files with <code>git add .</code>', 'Commit files with <code>git commit -m "Initial commit"</code>', 'Connect to GitHub remote with <code>git remote add origin &lt;repo_url&gt;</code>', 'Push to GitHub with <code>git push -u origin main</code>']], ['Branching and collaboration', ['Create a branch with <code>git checkout -b feature1</code>', 'Merge branch to main with <code>git merge feature1</code>', 'Resolve merge conflicts (guided).']], ['Upload React project to GitHub', ['Create a new React app using <code>npx create-react-app myapp</code>', 'Initialize a git repo and push to GitHub.', 'Use .gitignore to exclude node_modules.', 'Create multiple branches: feature/navbar, feature/form.', 'Practice merge and pull requests (GitHub GUI allowed).']], ['Team collaboration using GitHub', ['Form groups of 2–3 students.', 'Create a shared GitHub repo.', 'Assign tasks and work in branches.', 'Use Issues, Pull Requests and Code Review.', 'Document code with README.md.']]]],
+          ['Introduction to Node.js and Express.js', 6, ['Introduction to Node.js and its architecture', 'Setting up a basic Express server', 'Express.js routing mechanism', 'Handling HTTP methods (GET, POST, PUT, DELETE)', 'Middleware functions in Express.js', 'REST API design and CRUD operations', 'Connecting Express.js with MySQL database', 'Error handling in Express'],
+            [['Lab exercises', ['Implement the “hello world” message in a route through the browser using Express.', 'Develop a small website with multiple routes using Express.js.', 'Print “hello world” in the browser console using Express.js.', 'Implement the CRUD operations using Express.js.', 'Establish the connection between API and database using Express – MySQL driver.']]]],
+          ['Introduction to MySQL', 6, ['Overview of relational databases and SQL', 'MySQL installation and command-line interface', 'Creating and modifying databases and tables', 'SQL operations: insert, update, delete, select', 'Subqueries and joins in SQL', 'Using MySQL Workbench for script writing', 'Database integration in web apps using Node.js'],
+            [['Lab exercises', ['Create a database and a table inside it using the MySQL command line client.', 'Write MySQL queries to create a table, insert data and update data.', 'Implement subqueries in the MySQL command line client.', 'Create script files in MySQL Workbench.', 'Create a database directory in the project and initialize a database .sql file to integrate the database into the API.']]]]],
+        co: ['Build fast and interactive UIs.', 'Analyze component-based architecture and state management using React.', 'Evaluate and manage version-controlled projects using Git and GitHub.', 'Build reliable APIs with Express.js.', 'Apply SQL queries and database integration techniques using MySQL in a full stack application.'],
+        bk: ['<b>Textbooks:</b> Jon Duckett, <i>Web Design with HTML, CSS, JavaScript and jQuery Set</i>; Nicholas C. Zakas, <i>Professional JavaScript for Web Developers</i>. John Dean, <i>Web Programming with HTML5, CSS and JavaScript</i>, Jones &amp; Bartlett, 2019. Vasan Subramanian, <i>Pro MERN Stack</i>, 2nd Ed., Apress/O’Reilly. Robin Nixon, <i>Learning PHP, MySQL, JavaScript, CSS &amp; HTML5</i>. Azat Mardan, <i>Full Stack JavaScript: Learn Backbone.js, Node.js and MongoDB</i>, 2015.', '<b>Reference books:</b> Eric Bush, <i>Full-Stack JavaScript Development</i>. Robert W. Sebesta, <i>Programming the World Wide Web</i>, 7th Ed., Pearson, 2013. Dyl, Przeorski &amp; Czarnecki, <i>Mastering Full Stack React Web Development</i>, 2017.', '<b>Online:</b> <a href="https://ict.iitk.ac.in/product/full-stack-developer-html5-css3-js-bootstrap-php-4/">IIT Kanpur full stack course</a> · <a href="https://www.w3schools.com/html">HTML</a> · <a href="https://www.w3schools.com/css">CSS</a> · <a href="https://www.w3schools.com/js/">JavaScript</a> · <a href="https://www.w3schools.com/nodejs">Node.js</a> · <a href="https://www.w3schools.com/typescript">TypeScript</a> · <a href="https://docs.github.com/">GitHub Docs</a> · <a href="https://education.github.com/git-cheat-sheet-education.pdf">Git cheat sheet</a>', '<b>Evaluation:</b> Continuous Internal Evaluation, Assignments, Mid Term Tests and End Semester Examination.']
+      }
+    ];
+
+    /* ---------- exact syllabus text ---------- */
+    var tp = 'This course enables students to';
+    var P = {
+      bme: {
+        oi: tp, d: 'This course provides the fundamental knowledge on applications of electronics in bio-medical signal measurements and processing, bio-medical instrumentation and imaging techniques.',
+        ob: ['Acquire the basic knowledge on human physiology and biological transducers.', 'Learn about bio-electrodes and bio-amplifiers used in bio-signal acquisition.', 'Understand the working principle of bio-medical measuring instruments.', 'Study various types of imaging techniques used in medicine.', 'Learn the applications of medical instrumentation in designing artificial medical aids'],
+        u: [['HUMAN PHYSIOLOGY AND BIOMEDICAL TRANSDUCERS', 9, ['Introduction to human physiology - Biomedical transducers for measuring displacement, velocity, force, acceleration, potential, dissolved ions and gases.']],
+        ['BIO-ELECTRODES AND AMPLIFIERS', 9, ['Introduction to bio-potential, Bio-electrodes, Typical waveforms and characteristics of ECG, EMG and EEG, Bio-potential amplifiers for ECG, EMG and EEG – Lead systems and recording methods.']],
+        ['BIOMEDICAL MEASURING INSTRUMENTS', 9, ['Measurement of blood pressure and temperature, Blood flow meter, Cardiac output measurement, Respiratory measurement, Blood cell counter, Impedance plethysmography.']],
+        ['MEDICAL IMAGING', 9, ['X-ray, Computed Tomography (CT), Magnetic Resonance Imaging (MRI), Nuclear imaging, Ultrasonic Imaging.']],
+        ['PROSTHESES AND AIDS', 9, ['Pacemakers, Defibrillators, Heart-lung machine, Artificial kidney, Aids for the handicapped, Safety aspects']]],
+        co: ['Understand the applications of biological transducers in medical field.', 'Analyze the design of bio-electrodes and bio-amplifiers.', 'Apply suitable measuring instruments to measure various medical parameters.', 'Understand and test various imaging techniques used in bio-medical diagnosis.', 'Analyze the applications of artificial medical aids.']
+      },
+
+      ai: {
+        oi: tp, d: 'This course provides a comprehensive introduction to the fundamental concepts, methodologies, and applications of Artificial Intelligence (AI). It explores both theoretical and practical aspects, focusing on intelligent agent design, problem-solving techniques, and decision-making in complex environments.',
+        ob: ['The student should be made to study the concepts of Artificial Intelligence.', 'The student should be made to learn the methods of solving problems using Artificial Intelligence.', 'The student should be made to introduce the concepts of Expert Systems.', 'To understand the applications of AI, namely game playing, theorem proving, and machine learning.', 'To learn different knowledge representation techniques'],
+        u: [['INTRODUCTION', 9, ['Introduction: AI problems, foundation of AI and history of AI intelligent agents: Agents and Environments, the concept of rationality, the nature of environments, structure of agents, problem solving agents, problem formulation.']],
+        ['SOLVING PROBLEMS BY SEARCHING', 9, ['Searching- Searching for solutions, uniformed search strategies – Breadth first search, depth first Search. Search with partial information (Heuristic search) Hill climbing, A* ,AO* Algorithms, Problem reduction, Game Playing-Adversial search, Games, mini-max algorithm, optimal decisions in multiplayer games, Problem in Game playing, Alpha-Beta pruning, Evaluation functions.']],
+        ['KNOWLEDGE REPRESENTATION', 9, ['Representation of Knowledge: Knowledge representation issues, predicate logic- logic programming, semantic nets- frames and inheritance, constraint propagation, representing knowledge using rules, rules based deduction systems. Reasoning under uncertainty, review of probability, Bayes‘ probabilistic interferences and dempstershafer theory.']],
+        ['LOGIC CONCEPTS', 9, ['Logic concepts: First order logic. Inference in first order logic, propositional vs. first order inference, unification &amp; lifts forward chaining, Backward chaining, Resolution, Learning from observation Inductive learning, Decision trees, Explanation based learning, Statistical Learning methods, Reinforcement Learning.']],
+        ['EXPERT SYSTEMS', 9, ['Expert Systems: Architecture of expert systems, Roles of expert systems – Knowledge Acquisition Meta knowledge Heuristics. Typical expert systems – MYCIN, DART, XCON: Expert systems shells.']]],
+        co: ['Describe AI foundations, agent architectures, and environment types.', 'Apply search strategies to solve classical and complex problems.', 'Represent knowledge using logic and implement basic inference and planning.', 'Understand reinforcement learning and natural language applications.', 'Explain the principles of robotics and vision, and discuss AI ethics.']
+      },
+
+      cn: {
+        oi: tp, d: 'This course introduces the fundamental concepts, architectures, and services of computer networks across various types and scales. It covers data link layer protocols, transmission media, error control, and Ethernet and wireless LAN standards. The network layer is explored through routing algorithms, addressing schemes, congestion control, and internetworking models. The transport layer focuses on end-to-end communication services, protocol mechanisms, congestion handling, and TCP/UDP operations. Application layer topics include email systems, web technologies, content delivery, and the evolution of Internet services.',
+        ob: ['Understand the basic concepts of Computer Networks.', 'Introduce the layered approach for design of computer networks', 'Expose the network protocols used in Internet environment', 'Explain the format of headers of IP, TCP and UDP', 'Familiarize with the applications of Internet', 'Elucidate the design issues for a computer network'],
+        u: [['COMPUTER NETWORKS AND THE INTERNET', 9, ['What Is the Internet? Network Edge, The Network Core, Delay, Loss, and Throughput in Packet Switched Networks (Textbook 2), Reference Models, Multimedia Networks, Guided Transmission Media, Wireless Transmission (Textbook 1)']],
+        ['THE DATA LINK LAYER, ACCESS NETWORKS, AND LANS', 9, ['Data Link Layer Design Issues, Error Detection and Correction, Elementary Data Link Protocols, Sliding Window Protocols (Textbook 1)', 'Introduction to the Link Layer, Error-Detection and -Correction Techniques, Multiple Access Links and Protocols, Switched Local Area Networks, Link Virtualization: A Network as a Link Layer, Data Center Networking, Retrospective: A Day in the Life of a Web Page (Packet) (Textbook 2)']],
+        ['THE NETWORK LAYER', 9, ['Routing Algorithms, Internetworking, The Network Layer in The Internet (Textbook 1)']],
+        ['THE TRANSPORT LAYER', 9, ['Connectionless Transport: UDP (Textbook 2), The Internet Transport Protocols: TCP, Congestion Control (Textbook 1)']],
+        ['THE APPLICATION LAYER', 9, ['Principles of Network Applications, The Web and HTTP, Electronic Mail in the Internet, DNS— The Internet’s Directory Service, Peer-to-Peer Applications, Video Streaming and Content Distribution Networks (Textbook 2)']]],
+        co: ['Explain core concepts of network types, architectures, protocols, reference models, and layering principles.', 'Apply data link layer protocols to analyze transmission media, error handling, and Ethernet communication.', 'Construct network layer functions including routing, addressing, congestion control, and internetworking.', 'Analyze transport layer mechanisms like connection handling, flow/error control, congestion, and sockets.', 'Distinguish application layer protocols and services such as email, web architecture, and content delivery.']
+      },
+
+      atcd: {
+        oi: tp, d: 'This course provides a comprehensive introduction to formal languages, automata theory, and the design of compilers. It lays the theoretical foundation of computation and equips students with practical skills to design and implement compilers for programming languages. The first part of the course explores the mathematical models of computation, including finite automata, regular expressions, context-free grammars, and pushdown automata, with a focus on language recognition and parsing techniques. The second part transitions to compiler design, covering lexical analysis, syntax analysis, semantic analysis, intermediate code generation, code optimization, and code generation. Students will also learn how these components are implemented in real-world compiler systems.',
+        ob: ['Able to understand the concept of abstract machines, construct FA, Regular Expressions for the regular languages and equivalent FSMs.', 'Able to construct pushdown automata equivalent to Context free Grammars, construct Turing Machines and understand undecidability.', 'Emphasize the concepts learnt in phases of compiler, lexical analyzer and Top-down parser.', 'Able to understand the concepts of Bottom-up parser, Intermediate Code Generation.', 'Able to understand the concepts of Code optimizer and Code Generation'],
+        u: [['INTRODUCTION TO AUTOMATA AND REGULAR EXPRESSIONS', 9, ['Introduction, Alphabets, Strings and Languages, Chomksy Hierarchy, Automata and Grammars, Regular Grammar and Language, Finite Automata, Deterministic finite Automata (DFA), Nondeterministic finite Automata (NFA), Equivalence of NFA and DFA, Minimization of Finite Automata, Regular Expressions, Converting Regular Grammar and Expression into Finite Automata, Pumping lemma for regular sets, Closure properties of regular sets (Without proof).']],
+        ['CONTEXT FREE GRAMMARS AND PUSHDOWN AUTOMATA', 9, ['Context Free Language, Context Free Grammar, Derivation and Parse tree, Ambiguity, Simplification of CFG’s, Chomsky Normal Form, Greibach Normal Form, Push Down Automat (PDA), Design of PDA, Equivalence of PDA and CFL/CFG']],
+        ['TURING MACHINES AND INTRODUCTION TO COMPILERS', 9, ['Turing Machine, TM Model, Language acceptance, Design of Turing Machine, Compilers, Phases of Compiler, The role of Lexical Analyzer, Input Buffering.']],
+        ['PARSERS AND INTERMEDIATE CODE GENERATION', 9, ['Parser, Top-Down parsers: Recursive Descent Parsers, Predictive Parsers', 'Bottom–up Parsers: Shift-Reduce Parsing, LR parsers, Intermediate Code Generation: Three address codes.']],
+        ['CODE OPTIMIZATION AND CODE GENERATION', 9, ['Code Optimization: Peephole optimization, Basic blocks and flow graphs, DAG, Principles of Source Code Optimization, Code Generation: Issues in Design of Code Generation, Simple Code Generator.']]],
+        co: ['Analyze finite automata, regular languages, and formal methods.', 'Construct PDA using context free grammar', 'Design Turing machine and analyze the usage of compiler phases.', 'Apply Parsing techniques on a CFG to generate a parse tree.', 'Develop intermediate representations and code optimization techniques']
+      },
+
+      qt: {
+        oi: 'The main objectives of the course is to',
+        ob: ['Introduce fundamental quantum concepts like superposition and entanglement.', 'Understand theoretical structure of qubits and quantum information.', 'Explore conceptual challenges in building quantum computers.', 'Explain principles of quantum communication and computing.', 'Examine real-world applications and the future of quantum technologies.'],
+        u: [['INTRODUCTION TO QUANTUM THEORY AND TECHNOLOGIES', 9, ['The transition from classical to quantum physics, Fundamental principles explained conceptually: Superposition, Entanglement, Uncertainty Principle, Wave-particle duality, Classical vs Quantum mechanics – theoretical comparison, Quantum states and measurement: nature of observation, Overview of quantum systems: electrons, photons, atoms, The concept of quantization: discrete energy levels, Why quantum? Strategic, scientific, and technological significance, A snapshot of quantum technologies: Computing, Communication, and Sensing, National and global quantum missions: India’s Quantum Mission, EU, USA, China']],
+        ['THEORETICAL STRUCTURE OF QUANTUM INFORMATION SYSTEMS', 9, ['What is a qubit? Conceptual understanding using spin and polarization, Comparison: classical bits vs quantum bits, Quantum systems: trapped ions, superconducting circuits, photons (non-engineering view), Quantum coherence and decoherence – intuitive explanation, Theoretical concepts: Hilbert spaces, quantum states, operators – only interpreted in abstract, The role of entanglement and non-locality in systems, Quantum information vs classical information: principles and differences, Philosophical implications: randomness, determinism, and observer role']],
+        ['BUILDING A QUANTUM COMPUTER – THEORETICAL CHALLENGES AND REQUIREMENTS', 9, ['What is required to build a quantum computer (conceptual overview)?, Fragility of quantum systems: decoherence, noise, and control, Conditions for a functional quantum system: Isolation, Error management, Scalability, Stability, Theoretical barriers:', 'Why maintaining entanglement is difficult, Error correction as a theoretical necessity, Quantum hardware platforms (brief conceptual comparison), Superconducting circuits, Trapped ions, Photonics, Vision vs reality: what’s working and what remains elusive, The role of quantum software in managing theoretical complexities']],
+        ['QUANTUM COMMUNICATION AND COMPUTING – THEORETICAL PERSPECTIVE', 9, ['Quantum vs Classical Information, Basics of Quantum Communication, Quantum Key Distribution (QKD), Role of Entanglement in Communication, The Idea of the Quantum Internet – Secure Global Networking, Introduction to Quantum Computing, Quantum Parallelism (Many States at Once), Classical vs Quantum Gates, Challenges: Decoherence and Error Correction, Real-World Importance and Future Potential']],
+        ['APPLICATIONS, USE CASES, AND THE QUANTUM FUTURE', 9, ['Real-world application domains: Healthcare (drug discovery), Material science, Logistics optimization, Quantum sensing and precision timing, Industrial case studies: IBM, Google, Microsoft, PsiQuantum, Ethical, societal, and policy considerations, Challenges to adoption: cost, skills, standardization, Emerging careers in quantum: roles, skillsets, and preparation pathways, Educational and research landscape – India\'s opportunity in the global quantum race']]],
+        co: ['Explain core quantum principles in a non-mathematical manner.', 'Compare classical and quantum information systems.', 'Identify theoretical issues in building quantum computers.', 'Discuss quantum communication and computing concepts.', 'Recognize applications, industry trends, and career paths in quantum technology.']
+      },
+
+      ailab: {
+        d: 'This course provides an in-depth introduction to the fundamental concepts and techniques of Artificial Intelligence. It begins with the foundations of AI and explores intelligent agents, search strategies, and problem-solving approaches. Practical components include implementing classical algorithms and building AI applications like chatbots and virtual assistants.',
+        ob: ['The student should be made to study the concepts of Artificial Intelligence.', 'The student should be made to learn the methods of solving problems using Artificial Intelligence.', 'The student should be made to introduce the concepts of Expert Systems and machine learning.'],
+        exh: 'List of Experiments: To develop a mini-project the following 12 exercises listed below',
+        ex: ['Write a Program to Implement Breadth First Search using Python.', 'Write a program to implement Best First Searching Algorithm', 'Write a Program to Implement Depth First Search using Python.', 'Write a program to implement the Heuristic Search', 'Write a python program to implement A* and AO* algorithm. (Ex: find the shortest path)', 'Write a Program to Implement Water-Jug problem using Python.', 'Write a Program to Implement Alpha-Beta Pruning using Python.', 'Write a Program to implement 8-Queens Problem using Python.', 'Write a program to schedule a meeting among a 5 busy people using Default Reasoning the output should give the time, place and day of the meeting.', 'Write a program to implement the Unification algorithm', 'Develop a knowledge base system consisting of facts and rules about some specialized knowledge domain.', 'Write a program to implement 8 puzzle programs using different heuristics. Using it play the game Tic-Tac-Toe at the end the game the program should display the no. of nodes generated, cutoff values at each stage in the form of a table.'],
+        co: ['Understand the Mathematical and statistical prospectives of machine learning algorithms through python programming', 'Analyze the importance of visualization in the data analytics solution.', 'Derive insights using Machine learning algorithms', 'Implement and demonstrate AI and ML algorithms.', 'Evaluate different algorithms.']
+      },
+
+      cnlab: {
+        d: 'This course offers hands-on experience in computer networking, emphasizing both hardware and software components. Students can learn to identify and configure network cables, devices, and interfaces for wired and wireless networks. Using Packet Tracer and Network Simulator, learners can design, simulate, and evaluate network topologies with various routing protocols and performance metrics. The course also integrates network programming using Java to implement applications like chat systems, calculators, and diagnostic utilities. Through real-time traffic generation and analysis, students gain essential skills for building, managing, and troubleshooting computer networks.',
+        ob: ['To understand the working principle of various communication protocols.', 'To understand the network simulator environment and visualize a network topology and observe its performance', 'To analyze the traffic flow and the contents of protocol frames.', 'Familiarize with the applications of Internet.'],
+        exh: 'List of Experiments',
+        ex: ['Implement the data link layer framing methods such as character, character-stuffing and bit stuffing.', 'Write a program to compute CRC code for the polynomials CRC-12, CRC-16 and CRC CCIP', 'Develop a simple data link layer that performs the flow control using the sliding window protocol, and loss recovery using the Go-Back-N mechanism.', 'Implement Dijkstra‘s algorithm to compute the shortest path through a network', 'Take an example subnet of hosts and obtain a broadcast tree for the subnet.', 'Implement distance vector routing algorithm for obtaining routing tables at each node.', 'Implement data encryption and data decryption', 'Write a program for congestion control using Leaky bucket algorithm.', 'Write a program for frame sorting technique used in buffers.', 'Programs using Wireshark<ol type="i"><li>Packet Capture Using Wire shark</li><li>Starting Wire shark</li><li>Viewing Captured Traffic</li><li>Analysis and Statistics &amp; Filters.</li></ol>', 'Operating System Detection using Nmap', 'Do the following using NS2 Simulator<ol type="i"><li>NS2 Simulator-Introduction</li><li>Simulate to Find the Number of Packets Dropped</li><li>Simulate to Find the Number of Packets Dropped by TCP/UDP</li><li>Simulate to Find the Number of Packets Dropped due to Congestion</li><li>Simulate to Compare Data Rate&amp; Throughput.</li><li>Simulate to Plot Congestion for Different Source/Destination</li><li>Simulate to Determine the Performance with respect to transmission of Packets</li></ol>'],
+        co: ['Design scripts for various network simulation.', 'Design scripts of static and mobile wireless networks simulation.', 'Create various algorithms for graphs.', 'Analyze the traffic flow and the contents of protocol frames.', 'Construct NS2 simulator for various applications.']
+      },
+
+      tink: {
+        d: 'The aim of tinkering lab for engineering students is to provide a hands-on learning environment where students can explore, experiment, and innovate by building and testing prototypes. These labs are designed to demonstrate practical skills that complement theoretical knowledge. These labs bridge the gap between academia and industry, providing students with the practical experience. Some students may also develop entrepreneurial skills, potentially leading to start-ups or innovation-driven careers. Tinkering labs aim to cultivate the next generation of engineers by giving them the tools, space, and mind-set to experiment, innovate, and solve real-world challenges.',
+        ob: ['Encourage Innovation and Creativity', 'Provide Hands-on Learning and Impart Skill Development', 'Foster Collaboration and Teamwork', 'Enable Interdisciplinary Learning, Prepare for Industry and Entrepreneurship', 'Impart Problem-Solving mind-set'],
+        exn: 'Note: The students can also design and implement their own ideas, apart from the list of experiments mentioned above. Note: A minimum of 8 to 10 experiments must be completed by the students.',
+        ex: ['Make your own parallel and series circuits using breadboard for any application of your choice.', 'Design and 3D print a Walking Robot', 'Design and 3D Print a Rocket.', 'Temperature &amp; Humidity Monitoring System (DHT11 + LCD)', 'Water Level Detection and Alert System', 'Automatic Plant Watering System', 'Bluetooth-Based Door Lock System', 'Smart Dustbin Using Ultrasonic Sensor', 'Fire Detection and Alarm System', 'RFID-Based Attendance System', 'Voice-Controlled Devices via Google Assistant', 'Heart Rate Monitoring Using Pulse Sensor', 'Soil Moisture-Based Irrigation', 'Smart Helmet for Accident Detection', 'Milk Adulteration Detection System', 'Water Purification via Activated Carbon', 'Solar Dehydrator for Food Drying', 'Temperature-Controlled Chemical Reactor', 'Ethanol Mini-Plant Using Biomass', 'Smart Fluid Flow Control (Solenoid + pH Sensor)', 'Portable Water Quality Tester', 'AI Crop Disease Detection', 'AI-based Smart Irrigation', 'ECG Signal Acquisition and Plotting', 'AI-Powered Traffic Flow Prediction', 'Smart Grid Simulation with Load Monitoring', 'Smart Campus Indoor Navigator', 'Weather Station Prototype', 'Firefighting Robot with Sensor Guidance', 'Facial Recognition Dustbin', 'Barcode-Based Lab Inventory System', 'Growth Chamber for Plants', 'Biomedical Waste Alert System', 'Soil Classification with AI', 'Smart Railway Gate', 'Smart Bin Locator via GPS and Load Sensors', 'Algae-Based Water Purifier', 'Attendance via Face Recognition'],
+        co: ['Apply the principles of design thinking to identify real-world problems and develop feasible solutions.', 'Demonstrate proficiency in using basic tools, components, and digital fabrication technologies (e.g., Arduino, sensors, 3D printing, etc.).', 'Develop functional prototypes through iterative design, fabrication, and testing.', 'Collaborate effectively in multidisciplinary teams to brainstorm, plan, and execute tinkering projects.', 'Document the development process, evaluate outcomes, and communicate project results clearly using oral, visual, and written formats.']
+      },
+
+      fsd: {
+        ob: ['Make use of Modern- day JavaScript with ES6 standards for designing Dynamic web pages', 'Building robust &amp; responsive User Interfaces using popular JavaScript library ‘React.js’.', 'Building robust backend APIs using ‘Express. js’', 'Establishing the connection between frontend (React) User interfaces and backend APIs (Express) with Data Bases(My SQL)', 'Familiarize students with GitHub for remote repository hosting and collaborative development'],
+        u: [['Introduction to Modern JavaScript and DOM:', 6, ['Introduction to ES6 and Modern JavaScript Features, Linking JavaScript with HTML, DOM Manipulation and Element Selection, JavaScript Event Handling and Event Listeners Function Types: Declaration, Expression, and Arrow Functions, JavaScript Scope and Closures, JavaScript Objects and Arrays, Error Handling and Debugging in JavaScript'],
+          [['', ['Write a JavaScript program to link JavaScript file with the HTML page', 'Write a JavaScript program to select the elements in HTML page using selectors', 'Write a JavaScript program to implement the event listeners', 'Write a JavaScript program to handle the click events for the HTML button elements', 'Write a JavaScript program to With three types of functions<ol type="i"><li>Function declaration</li><li>Function definition</li><li>Arrow functions</li></ol>']]]],
+        ['Basics of React. Js', 6, ['Introduction to React.js and Virtual DOM, React Functional vs Class Components, JSX Syntax and Expression Handling, React useState() Hook for State Management, React useEffect() Hook for Side Effects, Props and Component Communication, Conditional and Iterative Rendering'],
+          [['Form Handling in React', ['Write a React program to implement a counter button using react class components', 'Write a React program to implement a counter button using react functional components', 'Write a React program to handle the button click events in functional component', 'Write a React program to conditionally render a component in the browser', 'Write a React program to display text using String literals']], ['Important concepts of React. js', ['Write a React program to implement a counter button using React use State hook', 'Write a React program to fetch the data from an API using React use Effect hook', 'Write a React program with two react components sharing data using Props.', 'Write a React program to implement the forms in react', 'Write a React program to implement the iterative rendering using map() function.']]]],
+        ['1. Introduction to Git and GitHub', 6, ['Introduction to Git and Version Control Concepts, Git Setup and Basic Commands (init, add, commit, status), Working with Remote Repositories (GitHub), Branching, Merging, and Resolving Conflicts, Pull Requests and Code Review Process, Using .gitignore, Collaborative Development and Team Workflow, Documenting Projects with README and Issues'],
+          [['a. Setup', ['Install Git on local machine.', 'Configure Git (user name, email).', 'Create GitHub account and generate a personal access token.']], ['b. Basic Git Workflow', ['Create a local repository using git init', 'Create and add files → git add .', 'Commit files → git commit -m "Initial commit"', 'Connect to GitHub remote → git remote add origin &lt;repo_url&gt;', 'Push to GitHub → git push -u origin main']], ['c. Branching and Collaboration', ['Create a branch → git checkout -b feature1', 'Merge branch to main → git merge feature1', 'Resolve merge conflicts (guided)']], ['2. Upload React Project to GitHub', ['Create a new React app using npx create-react-app myapp', 'Initialize a git repo and push to GitHub', 'Use .gitignore to exclude node_modules', 'Create multiple branches: feature/navbar, feature/form', 'Practice merge and pull requests (can use GitHub GUI)']], ['3. Team Collaboration Using GitHub', ['Form groups of 2–3 students', 'Create a shared GitHub repo', 'Assign tasks and work in branches', 'Use Issues, Pull Requests, and Code Review.', 'Document code with README.md']]]],
+        ['Introduction to Node. js and Express. Js', 6, ['Introduction to Node.js and Its Architecture, Setting up a Basic Express Server, Express.js Routing Mechanism, Handling HTTP Methods (GET, POST, PUT, DELETE), Middleware Functions in Express.js, EST API Design and CRUD Operations, Connecting Express.js with MySQL Database, Error Handling in Express.'],
+          [['', ['Write a program to implement the ‘hello world message in the route through browser using Express', 'Write a program to develop a small website with multiple routes using Express. js', 'Write a program to print the ‘hello world‘ in the browser console using Express. js', 'Write a program to implement the CRUD operations using Express. js', 'Write a program to establish the connection between API and Database using Express – My SQL driver']]]],
+        ['Introduction to My SQL', 6, ['Overview of Relational Databases and SQL, MySQL Installation and Command-Line Interface, Creating and Modifying Databases and Tables, SQL Operations: Insert, Update, Delete, Select, Subqueries and Joins in SQL, Using MySQL Workbench for Script Writing, Database Integration in Web Apps using Node.js.'],
+          [['', ['Write a program to create a Database and table inside that database using My SQL Command line client', 'Write a My SQL queries to create table, and insert the data, update the data in the table', 'Write a My SQL queries to implement the subqueries in the My SQL command line client.', 'Write a My SQL program to create the script files in the My SQL workbench.', 'Write a My SQL program to create a database directory in Project and initialize a database. sql file to integrate the database into API']]]]],
+        co: ['Building fast &amp; Interactive UIs', 'Analyze component-based architecture and state management using React.', 'Evaluate and manage version-controlled projects using Git and GitHub.', 'Building reliable APIs with Express JS.', 'Apply SQL queries and database integration techniques using MySQL in full stack application.']
+      }
+    };
+    C.forEach(function (c) {Object.assign(c, P[c.id] || {})});
+
+    /* ---------- render ---------- */
+    var li = function (a) {return a.map(function (x) {return '<li>' + x + '</li>'}).join('')};
+    var RM = ['I', 'II', 'III', 'IV', 'V'];
+    function render(c) {
+      var s = '<section id="' + c.id + '"><h2>' + c.h + '</h2><div class="meta">' + c.m.map(function (x) {return '<span>' + x + '</span>'}).join('') + '</div>';
+      if (c.d) s += '<p>' + c.d + '</p>';
+      s += '<h3>Course Objectives</h3>' + (c.oi ? '<p class="note">' + c.oi + '</p>' : '') + '<ol>' + li(c.ob) + '</ol>';
+      if (c.u) {
+        s += '<h3>Units</h3>';
+        c.u.forEach(function (u, i) {
+          s += '<div class="unit"><h4><span>UNIT ' + RM[i] + ' &nbsp; ' + u[0] + '</span><small>' + u[1] + ' hours</small></h4>' + u[2].map(function (t) {return '<p>' + t + '</p>'}).join('');
+          (u[3] || []).forEach(function (g) {if (g[0]) s += '<h5>' + g[0] + '</h5>'; s += '<ol type="a" class="ex">' + li(g[1]) + '</ol>'});
+          s += '</div>';
+        });
+      }
+      if (c.ex) {
+        s += '<h3>' + c.exh + '</h3>';
+        s += '<ol' + (c.cols ? ' class="cols"' : '') + '>' + li(c.ex) + '</ol>';
+      }
+      if (c.exn) s += '<p class="note">' + c.exn + '</p>';
+      s += '<h3>Course Outcomes</h3><ul>' + c.co.map(function (x, i) {return '<li><b>CO' + (i + 1) + ':</b> ' + x + '</li>'}).join('') + '</ul>';
+      s += '<details><summary>Books and resources</summary>' + c.bk.map(function (x) {return '<p>' + x + '</p>'}).join('') + '</details></section>';
+      return s;
+    }
+    document.getElementById('courses').innerHTML = C.map(render).join('');
+    document.getElementById('nav').innerHTML = '<a href="#structure">Structure</a>' + C.map(function (c) {return '<a href="#' + c.id + '">' + c.nav + '</a>'}).join('');
+  </script>
+</body>
+
+</html>

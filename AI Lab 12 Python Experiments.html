@@ -1,0 +1,428 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>AI Lab Mini Project: 12 Python Experiments</title>
+<style>:root{--bg:#fafaf7;--card:#fff;--tx:#1f2328;--mu:#656d76;--ac:#0b6e4f;--cb:#f1f3f5;--ob:#0f1a14;--ot:#9be9b5;--bd:#d8dee4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#13161a;--card:#1b1f24;--tx:#e6edf3;--mu:#9198a1;--ac:#4cc38a;--cb:#0d1117;--ob:#07100b;--ot:#9be9b5;--bd:#30363d}}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px}h1{font-size:1.7rem;margin:.2em 0}p.s{color:var(--mu);margin-top:0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;flex-wrap:wrap;gap:6px;margin:12px -16px 20px;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--bd);max-height:34vh;overflow-y:auto}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}nav a{padding:4px 10px;border:1px solid var(--bd);border-radius:999px;color:var(--ac);text-decoration:none;font-size:.85rem;background:var(--card)}
+section{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:6px 16px 16px;margin-bottom:18px}h2{font-size:1.15rem;color:var(--ac)}h3{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin:14px 0 6px}
+pre{margin:0;padding:12px;border-radius:8px;background:var(--cb);overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}pre.out{background:var(--ob);color:var(--ot)}</style></head><body><main>
+<h1>AI Lab Mini Project</h1><p class="s">12 small Python programs, each with its real output (every program was run to produce the output shown).</p>
+<nav><a href="#e1">1. BFS</a><a href="#e2">2. Best-First</a><a href="#e3">3. DFS</a><a href="#e4">4. Heuristic</a><a href="#e5">5. A*</a><a href="#e6">6. Water-Jug</a><a href="#e7">7. Alpha-Beta</a><a href="#e8">8. 8-Queens</a><a href="#e9">9. Meeting</a><a href="#e10">10. Unification</a><a href="#e11">11. Knowledge Base</a><a href="#e12a">12a. 8-Puzzle</a><a href="#e12b">12b. Tic-Tac-Toe</a></nav>
+<section id="e1"><h2>1. Breadth First Search</h2><h3>Program</h3><pre># BFS: visit the nearest nodes first, level by level.
+graph = {
+    &#x27;A&#x27;: [&#x27;B&#x27;, &#x27;C&#x27;],
+    &#x27;B&#x27;: [&#x27;D&#x27;, &#x27;E&#x27;],
+    &#x27;C&#x27;: [&#x27;F&#x27;],
+    &#x27;D&#x27;: [],
+    &#x27;E&#x27;: [&#x27;F&#x27;],
+    &#x27;F&#x27;: [],
+}
+
+visited = [&#x27;A&#x27;]
+queue = [&#x27;A&#x27;]
+
+while len(queue) &gt; 0:
+    node = queue.pop(0)              # take the first one in line
+    for neighbour in graph[node]:
+        if neighbour not in visited:
+            visited.append(neighbour)
+            queue.append(neighbour)  # join the back of the line
+
+print(&quot;BFS order:&quot;, visited)</pre><h3>Output</h3><pre class="out">BFS order: [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, &#x27;D&#x27;, &#x27;E&#x27;, &#x27;F&#x27;]</pre></section>
+<section id="e2"><h2>2. Best First Search</h2><h3>Program</h3><pre># Best-First: always go to the node that LOOKS closest to the goal.
+graph = {
+    &#x27;S&#x27;: [&#x27;A&#x27;, &#x27;B&#x27;],
+    &#x27;A&#x27;: [&#x27;C&#x27;, &#x27;D&#x27;],
+    &#x27;B&#x27;: [&#x27;E&#x27;, &#x27;G&#x27;],
+    &#x27;C&#x27;: [], &#x27;D&#x27;: [], &#x27;E&#x27;: [], &#x27;G&#x27;: [],
+}
+# guess of how far each node is from the goal G (smaller = closer)
+guess = {&#x27;S&#x27;: 7, &#x27;A&#x27;: 5, &#x27;B&#x27;: 3, &#x27;C&#x27;: 6, &#x27;D&#x27;: 4, &#x27;E&#x27;: 2, &#x27;G&#x27;: 0}
+
+waiting = [(guess[&#x27;S&#x27;], &#x27;S&#x27;, [&#x27;S&#x27;])]
+visited = []
+
+while len(waiting) &gt; 0:
+    waiting.sort()                   # closest-looking node comes first
+    value, node, path = waiting.pop(0)
+    if node == &#x27;G&#x27;:
+        print(&quot;Path found:&quot;, path)
+        break
+    if node in visited:
+        continue
+    visited.append(node)
+    for neighbour in graph[node]:
+        waiting.append((guess[neighbour], neighbour, path + [neighbour]))</pre><h3>Output</h3><pre class="out">Path found: [&#x27;S&#x27;, &#x27;B&#x27;, &#x27;G&#x27;]</pre></section>
+<section id="e3"><h2>3. Depth First Search</h2><h3>Program</h3><pre># DFS: go as deep as possible, then come back.
+graph = {
+    &#x27;A&#x27;: [&#x27;B&#x27;, &#x27;C&#x27;],
+    &#x27;B&#x27;: [&#x27;D&#x27;, &#x27;E&#x27;],
+    &#x27;C&#x27;: [&#x27;F&#x27;],
+    &#x27;D&#x27;: [],
+    &#x27;E&#x27;: [&#x27;F&#x27;],
+    &#x27;F&#x27;: [],
+}
+
+visited = []
+
+def dfs(node):
+    visited.append(node)
+    for neighbour in graph[node]:
+        if neighbour not in visited:
+            dfs(neighbour)           # go deeper
+
+dfs(&#x27;A&#x27;)
+print(&quot;DFS order:&quot;, visited)</pre><h3>Output</h3><pre class="out">DFS order: [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;D&#x27;, &#x27;E&#x27;, &#x27;F&#x27;, &#x27;C&#x27;]</pre></section>
+<section id="e4"><h2>4. Heuristic Search (Hill Climbing)</h2><h3>Program</h3><pre># Always step to the neighbour that is closest to the goal (3, 3).
+goal_x = 3
+goal_y = 3
+
+def distance(x, y):
+    return abs(x - goal_x) + abs(y - goal_y)
+
+x = 0
+y = 0
+path = [(x, y)]
+
+while distance(x, y) &gt; 0:
+    moves = [(x + 1, y), (x, y + 1), (x - 1, y), (x, y - 1)]
+    best = moves[0]
+    for move in moves:
+        if distance(move[0], move[1]) &lt; distance(best[0], best[1]):
+            best = move
+    x = best[0]
+    y = best[1]
+    path.append((x, y))
+
+print(&quot;Path:&quot;, path)</pre><h3>Output</h3><pre class="out">Path: [(0, 0), (1, 0), (2, 0), (3, 0), (3, 1), (3, 2), (3, 3)]</pre></section>
+<section id="e5"><h2>5. A* Algorithm (shortest path)</h2><h3>Program</h3><pre># A*: choose by (cost so far + guess of cost left).
+graph = {
+    &#x27;A&#x27;: {&#x27;B&#x27;: 1, &#x27;C&#x27;: 4},
+    &#x27;B&#x27;: {&#x27;C&#x27;: 2, &#x27;D&#x27;: 5},
+    &#x27;C&#x27;: {&#x27;D&#x27;: 1},
+    &#x27;D&#x27;: {},
+}
+guess = {&#x27;A&#x27;: 3, &#x27;B&#x27;: 2, &#x27;C&#x27;: 1, &#x27;D&#x27;: 0}
+
+waiting = [(guess[&#x27;A&#x27;], 0, &#x27;A&#x27;, [&#x27;A&#x27;])]   # (total, cost so far, node, path)
+best_cost = {}
+
+while len(waiting) &gt; 0:
+    waiting.sort()
+    total, cost, node, path = waiting.pop(0)
+    if node == &#x27;D&#x27;:
+        print(&quot;Shortest path:&quot;, path)
+        print(&quot;Total cost:&quot;, cost)
+        break
+    if node in best_cost and best_cost[node] &lt;= cost:
+        continue
+    best_cost[node] = cost
+    for neighbour in graph[node]:
+        new_cost = cost + graph[node][neighbour]
+        waiting.append((new_cost + guess[neighbour], new_cost, neighbour, path + [neighbour]))</pre><h3>Output</h3><pre class="out">Shortest path: [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, &#x27;D&#x27;]
+Total cost: 4</pre></section>
+<section id="e6"><h2>6. Water-Jug Problem (4L and 3L jug, get 2L)</h2><h3>Program</h3><pre>big = 4
+small = 3
+target = 2
+
+queue = [((0, 0), [(0, 0)])]     # (big jug, small jug) and the steps so far
+seen = [(0, 0)]
+
+while len(queue) &gt; 0:
+    (b, s), path = queue.pop(0)
+    if b == target or s == target:
+        for number, state in enumerate(path):
+            print(&quot;Step&quot;, number, &quot;-&gt; 4L jug:&quot;, state[0], &quot; 3L jug:&quot;, state[1])
+        break
+
+    pour_to_small = min(b, small - s)
+    pour_to_big = min(s, big - b)
+    next_states = [
+        (big, s),                                 # fill big jug
+        (b, small),                               # fill small jug
+        (0, s),                                   # empty big jug
+        (b, 0),                                   # empty small jug
+        (b - pour_to_small, s + pour_to_small),   # pour big into small
+        (b + pour_to_big, s - pour_to_big),       # pour small into big
+    ]
+    for state in next_states:
+        if state not in seen:
+            seen.append(state)
+            queue.append((state, path + [state]))</pre><h3>Output</h3><pre class="out">Step 0 -&gt; 4L jug: 0  3L jug: 0
+Step 1 -&gt; 4L jug: 0  3L jug: 3
+Step 2 -&gt; 4L jug: 3  3L jug: 0
+Step 3 -&gt; 4L jug: 3  3L jug: 3
+Step 4 -&gt; 4L jug: 4  3L jug: 2</pre></section>
+<section id="e7"><h2>7. Alpha-Beta Pruning</h2><h3>Program</h3><pre># Game tree: each pair of numbers at the bottom is a choice.
+tree = [[[3, 5], [6, 9]], [[1, 2], [0, -1]]]
+
+def alphabeta(node, is_max, alpha, beta):
+    if isinstance(node, int):        # a number means we reached the bottom
+        return node
+    if is_max:
+        best = -1000
+        for child in node:
+            value = alphabeta(child, False, alpha, beta)
+            best = max(best, value)
+            alpha = max(alpha, best)
+            if beta &lt;= alpha:
+                break                # prune: no need to look further
+        return best
+    else:
+        best = 1000
+        for child in node:
+            value = alphabeta(child, True, alpha, beta)
+            best = min(best, value)
+            beta = min(beta, best)
+            if beta &lt;= alpha:
+                break                # prune
+        return best
+
+print(&quot;Best value for MAX player:&quot;, alphabeta(tree, True, -1000, 1000))</pre><h3>Output</h3><pre class="out">Best value for MAX player: 5</pre></section>
+<section id="e8"><h2>8. 8-Queens Problem</h2><h3>Program</h3><pre># Place 8 queens so that no two attack each other.
+N = 8
+
+def is_safe(placed, col):
+    row = len(placed)
+    for r in range(row):
+        c = placed[r]
+        if c == col or abs(c - col) == row - r:   # same column or diagonal
+            return False
+    return True
+
+def place(placed):
+    if len(placed) == N:
+        return placed
+    for col in range(N):
+        if is_safe(placed, col):
+            result = place(placed + [col])
+            if result is not None:
+                return result
+    return None
+
+solution = place([])
+for col in solution:
+    print(&quot;. &quot; * col + &quot;Q &quot; + &quot;. &quot; * (N - col - 1))</pre><h3>Output</h3><pre class="out">Q . . . . . . . 
+. . . . Q . . . 
+. . . . . . . Q 
+. . . . . Q . . 
+. . Q . . . . . 
+. . . . . . Q . 
+. Q . . . . . . 
+. . . Q . . . .</pre></section>
+<section id="e9"><h2>9. Meeting Scheduler (Default Reasoning)</h2><h3>Program</h3><pre># Default rule: a person is FREE unless we know they are busy.
+busy = {
+    &#x27;Asha&#x27;:   [(&#x27;Mon&#x27;, 9), (&#x27;Mon&#x27;, 10)],
+    &#x27;Ben&#x27;:    [(&#x27;Mon&#x27;, 11), (&#x27;Tue&#x27;, 9)],
+    &#x27;Chitra&#x27;: [(&#x27;Mon&#x27;, 9), (&#x27;Tue&#x27;, 10)],
+    &#x27;Dev&#x27;:    [(&#x27;Tue&#x27;, 11)],
+    &#x27;Esha&#x27;:   [(&#x27;Mon&#x27;, 10), (&#x27;Tue&#x27;, 9)],
+}
+days = [&#x27;Mon&#x27;, &#x27;Tue&#x27;]
+times = [9, 10, 11, 12]
+
+def find_meeting():
+    for day in days:
+        for time in times:
+            everyone_free = True
+            for person in busy:
+                if (day, time) in busy[person]:
+                    everyone_free = False
+            if everyone_free:
+                return day, time
+
+day, time = find_meeting()
+print(&quot;Day:&quot;, day)
+print(&quot;Time:&quot;, time, &quot;:00&quot;)
+print(&quot;Place: Conference Room (default)&quot;)</pre><h3>Output</h3><pre class="out">Day: Mon
+Time: 12 :00
+Place: Conference Room (default)</pre></section>
+<section id="e10"><h2>10. Unification Algorithm</h2><h3>Program</h3><pre># Make two expressions equal by giving values to variables (capital letters).
+def is_variable(x):
+    return isinstance(x, str) and x[0].isupper()
+
+def unify(x, y, result):
+    if result is None:
+        return None
+    if x == y:
+        return result
+    if is_variable(x):
+        return unify_variable(x, y, result)
+    if is_variable(y):
+        return unify_variable(y, x, result)
+    if isinstance(x, tuple) and isinstance(y, tuple) and len(x) == len(y):
+        for a, b in zip(x, y):
+            result = unify(a, b, result)
+        return result
+    return None
+
+def unify_variable(var, value, result):
+    if var in result:
+        return unify(result[var], value, result)
+    new_result = dict(result)
+    new_result[var] = value
+    return new_result
+
+print(&quot;knows(john, X) and knows(Y, mary):&quot;)
+print(unify((&#x27;knows&#x27;, &#x27;john&#x27;, &#x27;X&#x27;), (&#x27;knows&#x27;, &#x27;Y&#x27;, &#x27;mary&#x27;), {}))
+print(&quot;f(a) and f(b):&quot;)
+print(unify((&#x27;f&#x27;, &#x27;a&#x27;), (&#x27;f&#x27;, &#x27;b&#x27;), {}))</pre><h3>Output</h3><pre class="out">knows(john, X) and knows(Y, mary):
+{&#x27;Y&#x27;: &#x27;john&#x27;, &#x27;X&#x27;: &#x27;mary&#x27;}
+f(a) and f(b):
+None</pre></section>
+<section id="e11"><h2>11. Knowledge Base System (Family)</h2><h3>Program</h3><pre># Facts: who is the parent of whom.
+parent = [(&#x27;tom&#x27;, &#x27;bob&#x27;), (&#x27;bob&#x27;, &#x27;ann&#x27;), (&#x27;bob&#x27;, &#x27;joe&#x27;), (&#x27;ann&#x27;, &#x27;sam&#x27;)]
+
+# Rule 1: your parent&#x27;s parent is your grandparent.
+print(&quot;Grandparent facts:&quot;)
+for a, b in parent:
+    for c, d in parent:
+        if b == c:
+            print(&quot; &quot;, a, &quot;is grandparent of&quot;, d)
+
+# Rule 2: two different people with the same parent are siblings.
+print(&quot;Sibling facts:&quot;)
+for p1, x in parent:
+    for p2, y in parent:
+        if p1 == p2 and x != y:
+            print(&quot; &quot;, x, &quot;and&quot;, y, &quot;are siblings&quot;)</pre><h3>Output</h3><pre class="out">Grandparent facts:
+  tom is grandparent of ann
+  tom is grandparent of joe
+  bob is grandparent of sam
+Sibling facts:
+  ann and joe are siblings
+  joe and ann are siblings</pre></section>
+<section id="e12a"><h2>12a. 8-Puzzle with different heuristics</h2><h3>Program</h3><pre># Heuristic = a guess of how far a puzzle state is from the goal.
+goal = (1, 2, 3, 4, 5, 6, 7, 8, 0)
+start = (8, 1, 3, 4, 0, 2, 7, 6, 5)
+
+def h_none(state):
+    return 0
+
+def h_misplaced(state):                # count tiles in the wrong place
+    count = 0
+    for i in range(9):
+        if state[i] != 0 and state[i] != goal[i]:
+            count += 1
+    return count
+
+def h_manhattan(state):                # total steps each tile is away from home
+    total = 0
+    for i in range(9):
+        tile = state[i]
+        if tile != 0:
+            home = tile - 1
+            total += abs(i // 3 - home // 3) + abs(i % 3 - home % 3)
+    return total
+
+def neighbours(state):                 # all states reachable by sliding one tile
+    result = []
+    z = state.index(0)
+    row, col = z // 3, z % 3
+    for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+        r, c = row + dr, col + dc
+        if 0 &lt;= r &lt; 3 and 0 &lt;= c &lt; 3:
+            new = list(state)
+            j = r * 3 + c
+            new[z], new[j] = new[j], new[z]
+            result.append(tuple(new))
+    return result
+
+def solve(h):
+    waiting = [(h(start), 0, start)]   # (guess total, moves so far, state)
+    seen = [start]
+    nodes = 1
+    while len(waiting) &gt; 0:
+        waiting.sort()
+        total, moves, state = waiting.pop(0)
+        if state == goal:
+            return moves, nodes
+        for nxt in neighbours(state):
+            if nxt not in seen:
+                seen.append(nxt)
+                nodes += 1
+                waiting.append((moves + 1 + h(nxt), moves + 1, nxt))
+
+print(&quot;Heuristic&quot;.ljust(14), &quot;Moves&quot;.ljust(7), &quot;Nodes generated&quot;)
+for name, h in [(&quot;Misplaced&quot;, h_misplaced), (&quot;Manhattan&quot;, h_manhattan), (&quot;None (blind)&quot;, h_none)]:
+    moves, nodes = solve(h)
+    print(name.ljust(14), str(moves).ljust(7), nodes)</pre><h3>Output</h3><pre class="out">Heuristic      Moves   Nodes generated
+Misplaced      14      499
+Manhattan      14      128
+None (blind)   14      6509</pre></section>
+<section id="e12b"><h2>12b. Tic-Tac-Toe (Minimax + Alpha-Beta): nodes and cutoffs per move</h2><h3>Program</h3><pre>lines = [(0,1,2), (3,4,5), (6,7,8), (0,3,6), (1,4,7), (2,5,8), (0,4,8), (2,4,6)]
+count = {&#x27;nodes&#x27;: 0, &#x27;cutoffs&#x27;: 0}
+
+def winner(board):
+    for a, b, c in lines:
+        if board[a] != &#x27; &#x27; and board[a] == board[b] == board[c]:
+            return board[a]
+    return None
+
+def alphabeta(board, player, alpha, beta):
+    count[&#x27;nodes&#x27;] += 1
+    w = winner(board)
+    if w == &#x27;X&#x27;:
+        return 1
+    if w == &#x27;O&#x27;:
+        return -1
+    if &#x27; &#x27; not in board:
+        return 0
+    other = &#x27;O&#x27; if player == &#x27;X&#x27; else &#x27;X&#x27;
+    best = -2 if player == &#x27;X&#x27; else 2
+    for i in range(9):
+        if board[i] == &#x27; &#x27;:
+            board[i] = player
+            value = alphabeta(board, other, alpha, beta)
+            board[i] = &#x27; &#x27;
+            if player == &#x27;X&#x27;:
+                best = max(best, value)
+                alpha = max(alpha, best)
+            else:
+                best = min(best, value)
+                beta = min(beta, best)
+            if alpha &gt;= beta:
+                count[&#x27;cutoffs&#x27;] += 1    # stop checking: this branch is useless
+                break
+    return best
+
+board = [&#x27; &#x27;] * 9
+player = &#x27;X&#x27;
+print(&quot;Move&quot;.ljust(6), &quot;Player&quot;.ljust(8), &quot;Cell&quot;.ljust(6), &quot;Nodes&quot;.ljust(8), &quot;Cutoffs&quot;)
+for move_no in range(1, 10):
+    if winner(board) or &#x27; &#x27; not in board:
+        break
+    count[&#x27;nodes&#x27;] = 0
+    count[&#x27;cutoffs&#x27;] = 0
+    other = &#x27;O&#x27; if player == &#x27;X&#x27; else &#x27;X&#x27;
+    best_cell = None
+    best_value = None
+    for i in range(9):
+        if board[i] == &#x27; &#x27;:
+            board[i] = player
+            value = alphabeta(board, other, -2, 2)
+            board[i] = &#x27; &#x27;
+            if best_value is None:
+                better = True
+            elif player == &#x27;X&#x27;:
+                better = value &gt; best_value
+            else:
+                better = value &lt; best_value
+            if better:
+                best_value = value
+                best_cell = i
+    board[best_cell] = player
+    print(str(move_no).ljust(6), player.ljust(8), str(best_cell).ljust(6), str(count[&#x27;nodes&#x27;]).ljust(8), count[&#x27;cutoffs&#x27;])
+    player = other
+print(&quot;Result:&quot;, winner(board) or &quot;Draw&quot;)</pre><h3>Output</h3><pre class="out">Move   Player   Cell   Nodes    Cutoffs
+1      X        0      30709    13640
+2      O        4      4089     1547
+3      X        1      1519     591
+4      O        2      220      86
+5      X        6      97       31
+6      O        3      32       9
+7      X        5      13       3
+8      O        7      4        0
+9      X        8      1        0
+Result: Draw</pre></section>
+</main><script>var n=document.querySelector("nav");function f(){document.documentElement.style.scrollPaddingTop=(n.offsetHeight+8)+"px"}f();addEventListener("resize",f);addEventListener("load",f)</script></body></html>
