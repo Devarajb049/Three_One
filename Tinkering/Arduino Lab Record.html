@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arduino Lab Record</title>
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--mut:#666;--card:#fff;--ln:#ddd;--ac:#0b6b5d;--code:#f1f1ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161715;--fg:#ececE6;--mut:#9a9a92;--card:#1f201e;--ln:#34352f;--ac:#5fd0bd;--code:#111210;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161715;--fg:#ececE6;--mut:#9a9a92;--card:#1f201e;--ln:#34352f;--ac:#5fd0bd;--code:#111210;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:820px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:.2em 0}h2{font-size:1.15rem;color:var(--ac);margin:0 0 .5em}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;margin:8px 0;border-bottom:1px solid var(--ln)}
+nav a{flex:none;padding:5px 12px;border:1px solid var(--ln);border-radius:999px;background:var(--card);color:var(--fg);text-decoration:none;font-size:.85rem}
+nav a:hover{border-color:var(--ac);color:var(--ac)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.e{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 130px)}
+.sub,.note{color:var(--mut);font-size:.92rem}
+.e{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:16px;margin:18px 0}
+p{margin:.4em 0}ul,ol{margin:.3em 0 .6em;padding-left:1.4em}
+pre{background:var(--code);border-radius:8px;padding:12px;overflow-x:auto;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;margin:.4em 0}
+b.l{display:block;margin-top:.7em;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+</style></head><body><main>
+<h1>Arduino Lab Record</h1>
+<p class="sub">10 experiments: aim, apparatus, connections, code and output.</p>
+<nav aria-label="Experiments"><a href="#e1">1 LED</a><a href="#e2">2 DHT11</a><a href="#e3">3 Water level</a><a href="#e4">4 Moisture</a><a href="#e5">5 Heartbeat</a><a href="#e6">6 Railway gate</a><a href="#e7">7 Fire</a><a href="#e8">8 Door lock</a><a href="#e9">9 Dustbin</a><a href="#e10">10 RFID</a></nav>
+<p class="note">Common to all (except Exp 1): Arduino Uno, USB cable, breadboard, jumper wires. Code is cleaned up from the handwritten pages. Outputs marked “sample” are typical values; replace them with your own readings.</p>
+
+<section class="e" id="e1"><h2>1. LED Circuits: Parallel and Series</h2>
+<p><b>Aim:</b> To build LED circuits in parallel and series and calculate the current in each.</p>
+<b class="l">Apparatus</b><p>9V battery with clip, 3 LEDs (2V each), 3 resistors (220Ω), breadboard, wires.</p>
+<b class="l">Connections</b><ul><li>Parallel: each LED has its own 220Ω resistor; the three branches connect across the battery + and −.</li><li>Series: battery + → 220Ω → LED → 220Ω → LED → 220Ω → LED → battery −.</li></ul>
+<b class="l">Procedure</b><ol><li>Place the LEDs and resistors on the breadboard.</li><li>Wire the parallel circuit: one resistor in series with each LED, all three branches across the 9V battery.</li><li>Connect the battery and note that all LEDs glow equally.</li><li>Disconnect, then wire the series circuit with the three resistors and three LEDs in one loop.</li><li>Connect the battery and observe the LED brightness.</li><li>Calculate the current in both circuits using Ohm’s law.</li></ol>
+<b class="l">Calculations (output)</b>
+<pre>PARALLEL (V = 9V, LED = 2V, R = 220Ω)
+Current per branch = (9 − 2) / 220 = 0.0318 A
+Total current = 3 × 0.0318 = 0.0954 A = 95.4 mA
+
+SERIES (R total = 220 + 220 + 220 = 660Ω)
+Voltage across resistors = 9 − (2+2+2) = 3V
+Current = 3 / 660 = 0.0045 A = 4.5 mA</pre></section>
+
+<section class="e" id="e2"><h2>2. DHT11 Temperature and Humidity Sensor</h2>
+<p><b>Aim:</b> To measure temperature and humidity using a DHT11 sensor.</p>
+<b class="l">Apparatus</b><p>Arduino Uno, DHT11 sensor, DHT library, wires.</p>
+<b class="l">Connections</b><ul><li>DHT11 VCC → 5V</li><li>DHT11 DATA → D2</li><li>DHT11 GND → GND</li></ul>
+<b class="l">Procedure</b><ol><li>Connect the DHT11 to the Arduino as shown above.</li><li>Install the DHT library in the Arduino IDE.</li><li>Type the code, select the board and port, and upload it.</li><li>Open the Serial Monitor at 9600 baud.</li><li>Read the temperature and humidity values printed every second.</li></ol>
+<b class="l">Code</b>
+<pre>#include "DHT.h"
+#define DHTPIN 2
+#define DHTTYPE DHT11
+DHT dht(DHTPIN, DHTTYPE);
+void setup() { Serial.begin(9600); dht.begin(); }
+void loop() {
+  float t = dht.readTemperature();
+  float h = dht.readHumidity();
+  if (isnan(t) || isnan(h)) {
+    Serial.println("Failed to read from DHT sensor!");
+    return;
+  }
+  Serial.print("Temperature = "); Serial.print(t); Serial.println(" C");
+  Serial.print("Humidity = ");    Serial.print(h); Serial.println(" %");
+  delay(1000);
+}</pre>
+<b class="l">Output (sample)</b><pre>Temperature = 28.00 C
+Humidity = 65.00 %</pre></section>
+
+<section class="e" id="e3"><h2>3. Ultrasonic Water Level Measurement</h2>
+<p><b>Aim:</b> To measure the water level in a 30 cm tank using an ultrasonic sensor.</p>
+<b class="l">Apparatus</b><p>Arduino Uno, HC-SR04 ultrasonic sensor, tank or container, wires.</p>
+<b class="l">Connections</b><ul><li>HC-SR04 VCC → 5V, GND → GND</li><li>TRIG → D9</li><li>ECHO → D10</li></ul>
+<b class="l">Procedure</b><ol><li>Fix the ultrasonic sensor at the top of the tank, facing the water surface.</li><li>Connect the sensor to the Arduino as shown above.</li><li>Upload the code and open the Serial Monitor at 9600 baud.</li><li>The sensor measures the distance to the water surface.</li><li>Water level = tank height (30 cm) − distance; the monitor shows “Tank Empty” if this is negative.</li></ol>
+<b class="l">Code</b>
+<pre>#define TRIG_PIN 9
+#define ECHO_PIN 10
+const int tankHeight = 30;
+void setup() {
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+  Serial.begin(9600);
+  Serial.println("Ultrasonic water level measurement");
+}
+void loop() {
+  digitalWrite(TRIG_PIN, LOW);  delayMicroseconds(2);
+  digitalWrite(TRIG_PIN, HIGH); delayMicroseconds(10);
+  digitalWrite(TRIG_PIN, LOW);
+  long duration = pulseIn(ECHO_PIN, HIGH);
+  int distance = duration * 0.034 / 2;
+  int waterLevel = tankHeight - distance;
+  Serial.print("Distance from sensor: "); Serial.print(distance); Serial.println(" cm");
+  if (waterLevel >= 0) {
+    Serial.print("Water level: "); Serial.print(waterLevel); Serial.println(" cm");
+  } else Serial.println("Tank Empty");
+  Serial.println("----");
+  delay(1000);
+}</pre>
+<b class="l">Output (sample)</b><pre>Distance from sensor: 12 cm
+Water level: 18 cm</pre></section>
+
+<section class="e" id="e4"><h2>4. Soil Moisture Sensor</h2>
+<p><b>Aim:</b> To read soil moisture and switch an output ON when the soil is dry (below 10%).</p>
+<b class="l">Apparatus</b><p>Arduino Uno, soil moisture sensor, LED (or relay module) with 220Ω resistor, wires.</p>
+<b class="l">Connections</b><ul><li>Sensor VCC → 5V, GND → GND, AO → A0</li><li>Output LED/relay signal → D4 (LED through 220Ω to GND)</li></ul>
+<b class="l">Procedure</b><ol><li>Connect the sensor and the LED/relay as shown above.</li><li>Upload the code and open the Serial Monitor at 9600 baud.</li><li>Insert the sensor probe into the soil and note the moisture percentage.</li><li>Pour water on the soil and see the percentage rise.</li><li>When moisture falls below 10%, pin 4 goes HIGH and the LED/relay turns ON.</li></ol>
+<b class="l">Code</b>
+<pre>int moisture_sensor = A0;
+int moisture_level;
+void setup() {
+  pinMode(4, OUTPUT);
+  Serial.begin(9600);
+  Serial.println("Getting sensor reading");
+  delay(1000);
+}
+void loop() {
+  moisture_level = analogRead(moisture_sensor);
+  moisture_level = map(moisture_level, 550, 10, 0, 100);
+  Serial.print(moisture_level); Serial.println("%");
+  if (moisture_level < 10) digitalWrite(4, HIGH);
+  else digitalWrite(4, LOW);
+  delay(1000);
+}</pre>
+<b class="l">Output (sample)</b><pre>Getting sensor reading
+42%
+8%   (output pin 4 goes HIGH)</pre></section>
+
+<section class="e" id="e5"><h2>5. Heartbeat Sensor</h2>
+<p><b>Aim:</b> To read a pulse sensor and display the heart rate value.</p>
+<b class="l">Apparatus</b><p>Arduino Uno, analog heartbeat (pulse) sensor, wires.</p>
+<b class="l">Connections</b><ul><li>Sensor VCC → 5V, GND → GND</li><li>Sensor signal → A0</li></ul>
+<b class="l">Procedure</b><ol><li>Connect the pulse sensor to the Arduino as shown above.</li><li>Upload the code and open the Serial Monitor at 9600 baud.</li><li>Place a fingertip gently on the sensor.</li><li>Read the heart rate value displayed on the Serial Monitor.</li></ol>
+<b class="l">Code</b>
+<pre>const int heartbeatSensorPin = A0;
+void setup() {
+  pinMode(heartbeatSensorPin, INPUT);
+  Serial.begin(9600);
+}
+void loop() {
+  int heartbeatValue = analogRead(heartbeatSensorPin);
+  int heartbeatRate = map(heartbeatValue, 0, 1023, 60, 100);
+  Serial.print("Heart beat Rate (BPM): ");
+  Serial.println(heartbeatRate);
+}</pre>
+<b class="l">Output (sample)</b><pre>Heart beat Rate (BPM): 78</pre></section>
+
+<section class="e" id="e6"><h2>6. Smart Railway Gate</h2>
+<p><b>Aim:</b> To close a railway gate with a servo motor when an ultrasonic sensor detects a train.</p>
+<b class="l">Apparatus</b><p>Arduino Uno, HC-SR04, SG90 servo motor, wires.</p>
+<b class="l">Connections</b><ul><li>HC-SR04: VCC → 5V, GND → GND, TRIG → D9, ECHO → D10</li><li>Servo: red → 5V, brown → GND, signal → D7</li></ul>
+<b class="l">Procedure</b><ol><li>Connect the ultrasonic sensor and servo as shown above.</li><li>Attach a small gate arm to the servo and place the sensor along the track.</li><li>Upload the code and open the Serial Monitor.</li><li>Move a toy train (or an object) in front of the sensor.</li><li>When the distance is 10 cm or less, the servo turns to 90° and the gate closes; otherwise it returns to 0° and the gate opens.</li></ol>
+<b class="l">Code</b>
+<pre>#include &lt;Servo.h&gt;
+Servo myservo;
+#define TRIG_PIN 9
+#define ECHO_PIN 10
+long duration = 0;
+int distance = 0;
+void setup() {
+  myservo.attach(7);
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+  Serial.begin(9600);
+}
+void loop() {
+  ultrasonic();
+  Serial.println(distance);
+  if (distance &gt; 0 &amp;&amp; distance &lt;= 10) myservo.write(90);  // train: gate closed
+  else myservo.write(0);                                  // gate open
+  delay(100);
+}
+void ultrasonic() {
+  digitalWrite(TRIG_PIN, LOW);  delayMicroseconds(2);
+  digitalWrite(TRIG_PIN, HIGH); delayMicroseconds(10);
+  digitalWrite(TRIG_PIN, LOW);
+  duration = pulseIn(ECHO_PIN, HIGH);
+  distance = duration * 0.034 / 2;
+}</pre>
+<b class="l">Output (sample)</b><pre>45
+44
+8    (gate closes, servo = 90°)
+46   (gate opens, servo = 0°)</pre></section>
+
+<section class="e" id="e7"><h2>7. Smoke / Fire Detection</h2>
+<p><b>Aim:</b> To detect smoke or fire using a gas sensor and report it on the serial monitor.</p>
+<b class="l">Apparatus</b><p>Arduino Uno, MQ-2 smoke sensor, wires.</p>
+<b class="l">Connections</b><ul><li>MQ-2 VCC → 5V, GND → GND</li><li>MQ-2 AO → A0</li></ul>
+<b class="l">Procedure</b><ol><li>Connect the MQ-2 sensor to the Arduino as shown above.</li><li>Upload the code and open the Serial Monitor at 9600 baud.</li><li>Let the sensor warm up for a minute; “No fire” is displayed.</li><li>Bring a flame or smoke source (such as a lighter or incense) near the sensor.</li><li>When the reading exceeds 350, “Fire Detected” is displayed.</li></ol>
+<b class="l">Code</b>
+<pre>int smokeA0 = A0;
+int sensorThres = 350;
+void setup() {
+  pinMode(smokeA0, INPUT);
+  Serial.begin(9600);
+}
+void loop() {
+  int analogSensor = analogRead(smokeA0);
+  if (analogSensor &gt; sensorThres) Serial.println("Fire Detected");
+  else Serial.println("No fire");
+  delay(100);
+}</pre>
+<b class="l">Output</b><pre>No Fire
+No Fire
+No Fire
+Fire Detected
+Fire Detected
+Fire Detected
+No Fire</pre></section>
+
+<section class="e" id="e8"><h2>8. Servo Door Lock (Serial Control)</h2>
+<p><b>Aim:</b> To lock and unlock a door with a servo using commands typed in the serial monitor.</p>
+<b class="l">Apparatus</b><p>Arduino Uno, servo motor, wires, laptop with Serial Monitor.</p>
+<b class="l">Connections</b><ul><li>Servo: red → 5V, brown → GND, signal → D9</li></ul>
+<b class="l">Procedure</b><ol><li>Connect the servo to pin 9 as shown above.</li><li>Upload the code and open the Serial Monitor at 9600 baud.</li><li>Type 1 and send: the servo turns to 0° and “Door Locked” is displayed.</li><li>Type 0 and send: the servo turns to 90° and “Door unlocked” is displayed.</li></ol>
+<b class="l">Code</b>
+<pre>#include &lt;Servo.h&gt;
+Servo lockServo;
+const int servoPin = 9;
+void setup() {
+  Serial.begin(9600);
+  lockServo.attach(servoPin);
+}
+void loop() {
+  if (Serial.available()) {
+    char command = Serial.read();
+    if (command == '1') { lockDoor();   Serial.println("Door Locked"); }
+    else if (command == '0') { unlockDoor(); Serial.println("Door unlocked"); }
+  }
+}
+void unlockDoor() { lockServo.write(90); }
+void lockDoor()   { lockServo.write(0); }</pre>
+<b class="l">Output (sample)</b><pre>Type 1 → Door Locked
+Type 0 → Door unlocked</pre></section>
+
+<section class="e" id="e9"><h2>9. Smart Dustbin</h2>
+<p><b>Aim:</b> To open a dustbin lid automatically when a hand or object comes within 15 cm.</p>
+<b class="l">Apparatus</b><p>Arduino Uno, HC-SR04, servo motor, small dustbin, wires.</p>
+<b class="l">Connections</b><ul><li>HC-SR04: VCC → 5V, GND → GND, TRIG → D9, ECHO → D10</li><li>Servo: red → 5V, brown → GND, signal → D6</li></ul>
+<b class="l">Procedure</b><ol><li>Fix the ultrasonic sensor on the dustbin and attach the lid to the servo.</li><li>Connect the components as shown above.</li><li>Upload the code and open the Serial Monitor at 9600 baud.</li><li>Bring your hand within 15 cm of the sensor: the servo turns to 180° and the lid opens.</li><li>Move your hand away: the servo returns to 0° and the lid closes.</li></ol>
+<b class="l">Code</b>
+<pre>#include &lt;Servo.h&gt;
+const int trigpin = 9;
+const int echopin = 10;
+const int servopin = 6;
+long duration;
+int distance;
+Servo myservo;
+void setup() {
+  pinMode(trigpin, OUTPUT);
+  pinMode(echopin, INPUT);
+  myservo.attach(servopin);
+  myservo.write(0);
+  Serial.begin(9600);
+}
+void loop() {
+  digitalWrite(trigpin, LOW);  delayMicroseconds(2);
+  digitalWrite(trigpin, HIGH); delayMicroseconds(10);
+  digitalWrite(trigpin, LOW);
+  duration = pulseIn(echopin, HIGH);
+  distance = duration * 0.034 / 2;
+  Serial.print("distance: "); Serial.print(distance); Serial.println("cm");
+  if (distance > 0 &amp;&amp; distance &lt;= 15) myservo.write(180);  // lid opens
+  else myservo.write(0);                                    // lid closes
+  delay(100);
+}</pre>
+<b class="l">Output (sample)</b><pre>distance: 40cm   (lid closed)
+distance: 9cm    (lid opens, servo = 180°)</pre></section>
+
+<section class="e" id="e10"><h2>10. RFID Attendance System</h2>
+<p><b>Aim:</b> To mark attendance by reading RFID cards and matching their UIDs with registered users.</p>
+<b class="l">Apparatus</b><p>Arduino Uno, MFRC522 RFID reader, RFID cards or tags, wires.</p>
+<b class="l">Connections (Uno)</b><ul><li>RC522 SDA (SS) → D10, RST → D9</li><li>SCK → D13, MOSI → D11, MISO → D12</li><li>3.3V → 3.3V (not 5V), GND → GND</li></ul>
+<b class="l">Procedure</b><ol><li>Connect the RC522 reader to the Arduino as shown above.</li><li>Install the MFRC522 library in the Arduino IDE.</li><li>Scan each card once to read its UID, then enter the UIDs and names in the code.</li><li>Upload the code and open the Serial Monitor at 9600 baud.</li><li>Place a registered card near the reader: a welcome message and the attendance time are shown.</li><li>Place an unregistered card: “Unknown card. Access denied.” is shown.</li></ol>
+<b class="l">Code</b>
+<pre>#include &lt;SPI.h&gt;
+#include &lt;MFRC522.h&gt;
+#define SS_PIN 10
+#define RST_PIN 9
+MFRC522 rfid(SS_PIN, RST_PIN);
+String knownUIDs[][2] = {
+  {"D9BCD23E", "Veeresh"},
+  {"BD202D5B", "Tharun"},
+  {"24EDD13E", "Rafi"}
+};
+const int numUsers = sizeof(knownUIDs) / sizeof(knownUIDs[0]);
+void setup() {
+  Serial.begin(9600);
+  SPI.begin();
+  rfid.PCD_Init();
+  Serial.println("RFID Attendance System Initialized");
+  Serial.println("Place your RFID card near the reader...");
+}
+void loop() {
+  if (!rfid.PICC_IsNewCardPresent() || !rfid.PICC_ReadCardSerial()) return;
+  String uid = "";
+  for (byte i = 0; i &lt; rfid.uid.size; i++) {
+    if (rfid.uid.uidByte[i] &lt; 0x10) uid += "0";
+    uid += String(rfid.uid.uidByte[i], HEX);
+  }
+  uid.toUpperCase();
+  Serial.print("Card Detected! UID: "); Serial.println(uid);
+  bool known = false;
+  for (int i = 0; i &lt; numUsers; i++) {
+    if (uid == knownUIDs[i][0]) {
+      known = true;
+      Serial.print("Welcome, "); Serial.println(knownUIDs[i][1]);
+      Serial.print("Attendance marked at: "); printCurrentTime();
+      break;
+    }
+  }
+  if (!known) Serial.println("Unknown card. Access denied.");
+  Serial.println("--------------------");
+  delay(2000);
+  rfid.PICC_HaltA();
+  rfid.PCD_StopCrypto1();
+}
+void printCurrentTime() {   // time since system start
+  unsigned long s = millis() / 1000;
+  Serial.print(s / 60); Serial.print(" min ");
+  Serial.print(s % 60); Serial.println(" sec since system start.");
+}</pre>
+<b class="l">Output (sample)</b><pre>RFID Attendance System Initialized
+Card Detected! UID: D9BCD23E
+Welcome, Veeresh
+Attendance marked at: 0 min 14 sec since system start.
+--------------------
+Card Detected! UID: 11223344
+Unknown card. Access denied.</pre></section>
+</main></body></html>

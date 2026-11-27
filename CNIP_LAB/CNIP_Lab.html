@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CNIP Lab: Java Programs and Viva</title>
+    <style>
+        :root {
+            --bg: #f1f5f8;
+            --ink: #14202b;
+            --mute: #52636f;
+            --ac: #0b5d7a;
+            --card: #fff;
+            --line: #d3dde4;
+            --code: #0f1c26
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font: 16px/1.6 "Segoe UI", system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--ink)
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 250px;
+            overflow: auto;
+            background: var(--card);
+            border-right: 1px solid var(--line);
+            padding: 18px 12px
+        }
+
+        nav b {
+            display: block;
+            font-size: 17px;
+            margin: 0 8px 10px
+        }
+
+        nav a {
+            display: block;
+            padding: 6px 8px;
+            color: var(--ink);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px
+        }
+
+        nav a:hover {
+            background: #e3edf2;
+            color: var(--ac)
+        }
+
+        main {
+            margin-left: 250px;
+            padding: 28px 32px;
+            max-width: 1000px
+        }
+
+        h1 {
+            font: 700 30px Georgia, serif;
+            margin: 0 0 4px
+        }
+
+        .sub {
+            color: var(--mute);
+            margin: 0 0 20px
+        }
+
+        section {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 22px
+        }
+
+        h2 {
+            font: 700 22px Georgia, serif;
+            color: var(--ac);
+            margin: 0 0 10px
+        }
+
+        h4 {
+            margin: 18px 0 6px;
+            font-size: 16px
+        }
+
+        .aim {
+            background: #e6f1f5;
+            padding: 10px 12px;
+            border-left: 4px solid var(--ac);
+            margin: 0
+        }
+
+        .code {
+            position: relative
+        }
+
+        pre {
+            background: var(--code);
+            color: #e7eef3;
+            padding: 12px 14px;
+            border-radius: 8px;
+            overflow: auto;
+            font: 13.5px/1.5 Consolas, monospace;
+            margin: 6px 0
+        }
+
+        pre.plain {
+            background: #1d2c38
+        }
+
+        .cp {
+            position: absolute;
+            right: 8px;
+            top: 12px;
+            background: #2f4658;
+            color: #fff;
+            border: 0;
+            border-radius: 5px;
+            padding: 3px 9px;
+            cursor: pointer;
+            font-size: 12px
+        }
+
+        .cmd {
+            font: 14px Consolas, monospace;
+            background: #e3edf2;
+            padding: 6px 10px;
+            border-radius: 6px;
+            margin: 6px 0
+        }
+
+        .io {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 12px
+        }
+
+        .io pre {
+            margin: 4px 0
+        }
+
+        table {
+            border-collapse: collapse;
+            margin: 8px 0;
+            max-width: 100%;
+            display: block;
+            overflow-x: auto
+        }
+
+        td,
+        th {
+            border: 1px solid var(--line);
+            padding: 6px 10px;
+            text-align: left
+        }
+
+        th {
+            background: #e3edf2
+        }
+
+        code {
+            background: #e3edf2;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font: 14px Consolas, monospace
+        }
+
+        .q {
+            margin: 6px 0
+        }
+
+        @media(max-width:800px) {
+            nav {
+                position: static;
+                width: auto;
+                border: 0
+            }
+
+            main {
+                margin: 0;
+                padding: 16px
+            }
+
+            .io {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav><b>CNIP Lab</b><a href="#e1">1. Data Link Layer Framing</a><a href="#e2">2. CRC (CRC-12, CRC-16,
+            CRC-CCITT)</a><a href="#e3">3. Sliding Window and Go-Back-N</a><a href="#e4">4. Dijkstra's Shortest
+            Path</a><a href="#e5">5. Broadcast Tree for a Subnet</a><a href="#e6">6. Distance Vector Routing</a><a
+            href="#e7">7. Data Encryption and Decryption</a><a href="#e8">8. Leaky Bucket Congestion Control</a><a
+            href="#e9">9. Frame Sorting in Buffers</a><a href="#e10">10. Wireshark</a><a href="#e11">11. OS Detection
+            with Nmap</a><a href="#e12">12. NS2 Network Simulation</a></nav>
+    <main>
+        <h1>Computer Networks and Internet Protocols Lab</h1>
+        <p class="sub">12 experiments. Java for 1 to 9; Wireshark, Nmap and NS2 use their own tools.</p>
+        <section>
+            <h2>How to compile and run (Windows)</h2>
+            <ol>
+                <li>Install JDK and check with <code>javac -version</code>.</li>
+                <li>Make a folder, e.g. <code>C:\CNIP</code>. Save each program in Notepad as All Files with the exact
+                    name shown (the public class name must match the file name).</li>
+                <li>Click the folder address bar, type <code>cmd</code>, press Enter.</li>
+                <li>Run <code>javac Name.java</code> then <code>java Name</code>.</li>
+            </ol>
+            <p>In every output, the prompts show as printed; the values after them are what you type (listed as Sample
+                input). Outputs of the Java programs were produced by actually running the code.</p>
+        </section>
+        <section id="e1">
+            <h2>Experiment 1: Data Link Layer Framing</h2>
+            <p class="aim"><b>Aim:</b> To implement the framing methods of the Data Link Layer: character count,
+                character stuffing and bit stuffing.</p>
+            <h4>Concept</h4>
+            <p>Framing splits a stream of bits into frames so the receiver knows where each one starts and ends, like
+                full stops in a sentence. <b>Character count</b> puts the frame length first. <b>Character stuffing</b>
+                wraps data in DLE STX ... DLE ETX and doubles any DLE found inside the data. <b>Bit stuffing</b> uses
+                the flag 01111110 and inserts a 0 after every five consecutive 1s in the data.</p>
+            <h4>Algorithms</h4>
+            <p><b>Character count:</b></p>
+            <ol>
+                <li>Read number of frames.</li>
+                <li>For each frame read the data.</li>
+                <li>Count = length + 1.</li>
+                <li>Write count then data.</li>
+                <li>Join all frames and print.</li>
+            </ol>
+            <p><b>Character stuffing:</b></p>
+            <ol>
+                <li>Read data.</li>
+                <li>Replace every DLE with DLEDLE.</li>
+                <li>Add DLESTX at the start and DLEETX at the end.</li>
+                <li>Print the frame; the receiver replaces DLEDLE by DLE.</li>
+            </ol>
+            <p><b>Bit stuffing:</b></p>
+            <ol>
+                <li>Read bits, set count = 0.</li>
+                <li>Copy each bit to output.</li>
+                <li>If bit is 1 increase count, else count = 0.</li>
+                <li>When count = 5 add a 0 and reset count.</li>
+                <li>Add flag 01111110 at both ends.</li>
+            </ol>
+            <h4>CharCount.java</h4>
+            <div class="code"><button class="cp">Copy</button>
+                <pre>import java.util.Scanner;
+
+public class CharCount {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print(&quot;Enter number of frames: &quot;);
+        int n = sc.nextInt();
+        String result = &quot;&quot;;
+        for (int i = 1; i &lt;= n; i++) {
+            System.out.print(&quot;Enter data of frame &quot; + i + &quot;: &quot;);
+            String data = sc.next();
+            result = result + (data.length() + 1) + data;
+        }
+        System.out.println(&quot;Framed data: &quot; + result);
+    }
+}
+</pre>
+            </div>
+            <p class="cmd">javac CharCount.java<br>java CharCount</p>
+            <div class="io">
+                <div><b>Sample input</b>
+                    <pre>3
+hello
+hi
+abc
+</pre>
+                </div>
+                <br>
+                <div><b>Output</b>
+                    <pre>Enter number of frames:
+                         Enter data of frame 1: 
+                         Enter data of frame 2: 
+                         Enter data of frame 3: 
+                         Framed data: 6hello3hi4abc
+</pre>
+                </div>
+            </div>
+            <h4>CharStuff.java</h4>
+            <div class="code"><button class="cp">Copy</button>
+                <pre>import java.util.Scanner;
+
+public class CharStuff {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print(&quot;Enter data: &quot;);
+        String data = sc.next();
+        String stuffed = data.replace(&quot;DLE&quot;, &quot;DLEDLE&quot;);
+        System.out.println(&quot;Stuffed data: &quot; + stuffed);
+        System.out.println(&quot;Frame: DLESTX&quot; + stuffed + &quot;DLEETX&quot;);
+        System.out.println(&quot;Destuffed data: &quot; + stuffed.replace(&quot;DLEDLE&quot;, &quot;DLE&quot;));
+    }
+}
+</pre>
+            </div>
+            <p class="cmd">javac CharStuff.java<br>java CharStuff</p>
+            <div class="io">
+                <div><b>Sample input</b>
+                    <pre>ABDLECD
+</pre>
+                </div>
+                <div>
+                    <b>Output</b>
+                    <pre>Enter data: Stuffed data: ABDLEDLECD
+Frame: DLESTXABDLEDLECDDLEETX
+Destuffed data: ABDLECD
+</pre>
+                </div>
+            </div>
+            <h4>BitStuff.java</h4>
+            <div class="code"><button class="cp">Copy</button>
+                <pre>import java.util.Scanner;
+
+public class BitStuff {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print(&quot;Enter binary data: &quot;);
+        String data = sc.next();
+        String out = &quot;&quot;;
+        int count = 0;
+        for (int i = 0; i &lt; data.length(); i++) {
+            char c = data.charAt(i);
+            out = out + c;
+            if (c == &#x27;1&#x27;) {
+                count++;
+                if (count == 5) {
+                    out = out + &quot;0&quot;;
+                    count = 0;
+                }
+            } else {
+                count = 0;
+            }
+        }
+        System.out.println(&quot;Stuffed data: &quot; + out);
+        System.out.println(&quot;Frame: 01111110&quot; + out + &quot;01111110&quot;);
+    }
+}
+</pre>
+            </div>
+            <p class="cmd">javac BitStuff.java<br>java BitStuff</p>
+            <div class="io">
+                <div><b>Sample input</b>
+                    <pre>011111101
+</pre>
+                </div>
+                <div><b>Output</b>
+                    <pre>Enter binary data: Stuffed data: 0111110101
+Frame: 01111110011111010101111110
+</pre>
+                </div>
+            </div>
+            <h4>How it works</h4>
+            <ul>
+                <li><b>CharCount:</b> <code>data.length() + 1</code> counts the data plus the count digit itself, so
+                    hello becomes 6hello.</li>
+                <li><b>CharStuff:</b> <code>replace("DLE", "DLEDLE")</code> stuffs; the reverse replace destuffs.</li>
+                <li><b>BitStuff:</b> <code>count</code> tracks consecutive 1s; at 5 a 0 is added. In 011111101 the first
+                    five 1s trigger one inserted 0, giving 0111110101.</li>
+            </ul>
+            <h4>Viva questions</h4>
+            <p class='q'><b>What is framing?</b><br>Dividing the bit stream into frames with clear boundaries.</p>
+            <p class='q'><b>Drawback of character count?</b><br>If the count is corrupted, the receiver loses track of
+                all later frames.</p>
+            <p class='q'><b>Why is stuffing needed?</b><br>So delimiter patterns inside data are not mistaken for frame
+                boundaries.</p>
+            <p class='q'><b>Flag in bit stuffing?</b><br>01111110.</p>
+            <p class='q'><b>When is a 0 stuffed?</b><br>After five consecutive 1s.</p>
+        </section>
+        <section id="e2">
+            <h2>Experiment 2: CRC (CRC-12, CRC-16, CRC-CCITT)</h2>
+            <p class="aim"><b>Aim:</b> To compute the CRC for a data frame using the CRC-12, CRC-16 and CRC-CCITT
+                generator polynomials.</p>
+            <h4>Concept</h4>
+            <p>CRC (Cyclic Redundancy Check) detects errors. The sender appends zeros equal to the generator degree,
+                divides by the generator using XOR, and sends the data plus the remainder. The receiver divides the
+                whole frame; remainder 0 means no error. Like a checksum digit on a barcode.</p>
+            <table>
+                <tr>
+                    <th>Type</th>
+                    <th>Polynomial</th>
+                    <th>Bits used</th>
+                </tr>
+                <tr>
+                    <td>CRC-12</td>
+                    <td>x<sup>12</sup>+x<sup>11</sup>+x<sup>3</sup>+x<sup>2</sup>+x+1</td>
+                    <td>1100000001111</td>
+                </tr>
+                <tr>
+                    <td>CRC-16</td>
+                    <td>x<sup>16</sup>+x<sup>15</sup>+x<sup>2</sup>+1</td>
+                    <td>11000000000000101</td>
+                </tr>
+                <tr>
+                    <td>CRC-CCITT</td>
+                    <td>x<sup>16</sup>+x<sup>12</sup>+x<sup>5</sup>+1</td>
+                    <td>10001000000100001</td>
+                </tr>
+            </table>
+            <h4>Algorithm</h4>
+            <ol>
+                <li>Choose the generator and read the data bits.</li>
+                <li>Append (generator length - 1) zeros to the data.</li>
+                <li>Scan from the left; wherever the bit is 1, XOR the generator into that position.</li>
+                <li>After the scan, the last (generator length - 1) bits are the CRC.</li>
+                <li>Transmit data + CRC.</li>
+            </ol>
+            <h4>CRC.java</h4>
+            <div class="code"><button class="cp">Copy</button>
+                <pre>import java.util.Scanner;
+
+public class CRC {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String[] g = {&quot;1100000001111&quot;, &quot;11000000000000101&quot;, &quot;10001000000100001&quot;};
+        System.out.print(&quot;1.CRC-12  2.CRC-16  3.CRC-CCITT  Choose: &quot;);
+        String gen = g[sc.nextInt() - 1];
+        System.out.print(&quot;Enter data bits: &quot;);
+        String data = sc.next();
+        int n = gen.length();
+        String zeros = &quot;&quot;;
+        for (int i = 1; i &lt; n; i++) zeros = zeros + &quot;0&quot;;
+        char[] t = (data + zeros).toCharArray();
+        for (int i = 0; i &lt; data.length(); i++)
+            if (t[i] == &#x27;1&#x27;)
+                for (int j = 0; j &lt; n; j++)
+                    t[i + j] = (t[i + j] == gen.charAt(j)) ? &#x27;0&#x27; : &#x27;1&#x27;;
+        String crc = new String(t).substring(data.length());
+        System.out.println(&quot;Generator: &quot; + gen);
+        System.out.println(&quot;CRC: &quot; + crc);
+        System.out.println(&quot;Transmitted frame: &quot; + data + crc);
+    }
+}
+</pre>
+            </div>
+            <p class="cmd">javac CRC.java<br>java CRC</p>
+            <div class="io">
+                <div><b>Sample input</b>
+                    <pre>3
+1101011011
+</pre>
+                </div>
+                <div><b>Output</b>
+                    <pre>1.CRC-12  2.CRC-16  3.CRC-CCITT  Choose: Enter data bits: Generator: 10001000000100001
+CRC: 1011111011001101
+Transmitted frame: 11010110111011111011001101
+</pre>
+                </div>
+            </div>
+            <h4>How it works</h4>
+            <p>The program does the long division in place on a char array: whenever <code>t[i]</code> is 1 it XORs the
+                generator (<code>t[i+j]</code> becomes 0 if the bits are equal, else 1). Run it with options 1 and 2 as
+                well to get CRC-12 and CRC-16 results.</p>
+            <h4>Viva questions</h4>
+            <p class='q'><b>Full form of CRC?</b><br>Cyclic Redundancy Check.</p>
+            <p class='q'><b>Operation used in division?</b><br>XOR (modulo-2 arithmetic).</p>
+            <p class='q'><b>How many zeros are appended?</b><br>Generator degree (generator bits - 1).</p>
+            <p class='q'><b>Receiver remainder 0 means?</b><br>No error detected.</p>
+            <p class='q'><b>Which CRC has 12-bit remainder?</b><br>CRC-12.</p>
+        </section>
+        <section id="e3">
+            <h2>Experiment 3: Sliding Window and Go-Back-N</h2>
+            <p class="aim"><b>Aim:</b> To simulate the sliding window protocol with the Go-Back-N error recovery
+                mechanism.</p>
+            <h4>Concept</h4>
+            <p>The sender may send several frames (the window) before waiting for acknowledgements, which is faster than
+                send-and-wait. In Go-Back-N, if a frame is lost the receiver discards everything after it, and the
+                sender goes back and resends from the lost frame onward.</p>
+            <h4>Algorithm</h4>
+            <ol>
+                <li>Read total frames, window size and the frame that will be lost.</li>
+                <li>Start with i = 1.</li>
+                <li>Send frames i to i + window - 1 (not beyond the total).</li>
+                <li>Receive acks one by one; stop at the lost frame.</li>
+                <li>If a frame is lost, set i to that frame and repeat from step 3.</li>
+                <li>If no loss, set i to the next frame after the window.</li>
+                <li>Stop when all frames are acknowledged.</li>
+            </ol>
+            <h4>GoBackN.java</h4>
+            <div class="code"><button class="cp">Copy</button>
+                <pre>import java.util.Scanner;
+
+public class GoBackN {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print(&quot;Total frames: &quot;);
+        int n = sc.nextInt();
+        System.out.print(&quot;Window size: &quot;);
+        int w = sc.nextInt();
+        System.out.print(&quot;Frame that gets lost (once): &quot;);
+        int lost = sc.nextInt();
+        boolean lostOnce = true;
+        int i = 1;
+        while (i &lt;= n) {
+            int end = Math.min(i + w - 1, n);
+            for (int k = i; k &lt;= end; k++)
+                System.out.println(&quot;Sent frame &quot; + k);
+            boolean failed = false;
+            for (int k = i; k &lt;= end &amp;&amp; !failed; k++) {
+                if (k == lost &amp;&amp; lostOnce) {
+                    System.out.println(&quot;Frame &quot; + k + &quot; lost, go back to &quot; + k);
+                    lostOnce = false;
+                    i = k;
+                    failed = true;
+                } else
+                    System.out.println(&quot;Ack &quot; + k);
+            }
+            if (!failed) i = end + 1;
+        }
+    }
+}
+</pre>
+            </div>
+            <p class="cmd">javac GoBackN.java<br>java GoBackN</p>
+            <div class="io">
+                <div><b>Sample input</b>
+                    <pre>8
+4
+3
+</pre>
+                </div>
+                <div><b>Output</b>
+                    <pre>Total frames: Window size: Frame that gets lost (once): Sent frame 1
+Sent frame 2
+Sent frame 3
+Sent frame 4
+Ack 1
+Ack 2
+Frame 3 lost, go back to 3
+Sent frame 3
+Sent frame 4
+Sent frame 5
+Sent frame 6
+Ack 3
+Ack 4
+Ack 5
+Ack 6
+Sent frame 7
+Sent frame 8
+Ack 7
+Ack 8
+</pre>
+                </div>
+            </div>
+            <h4>How it works</h4>
+            <p>Window 1-4 is sent; acks 1 and 2 arrive, frame 3 is lost, so frames 3 to 6 are sent again (3 and 4 are
+                resent). The loss happens only once (<code>lostOnce</code>), so the retry succeeds.</p>
+            <h4>Viva questions</h4>
+            <p class='q'><b>Window size meaning?</b><br>Number of frames sent without waiting for an ack.</p>
+            <p class='q'><b>What does Go-Back-N do on error?</b><br>Resends the lost frame and all frames after it.</p>
+            <p class='q'><b>Receiver window size in GBN?</b><br>1.</p>
+            <p class='q'><b>Advantage over stop-and-wait?</b><br>Better channel utilisation.</p>
+            <p class='q'><b>Disadvantage?</b><br>Good frames after the lost one are retransmitted too.</p>
+        </section>
+        <section id="e4">
+            <h2>Experiment 4: Dijkstra's Shortest Path</h2>
+            <p class="aim"><b>Aim:</b> To find the shortest path from a source node to all other nodes of a network
+                using Dijkstra's algorithm.</p>
+            <h4>Concept</h4>
+            <p>Like a GPS finding the quickest route: start at the source, repeatedly pick the nearest unvisited node,
+                and check whether going through it shortens the path to its neighbours. Routers use this in link-state
+                routing (OSPF).</p>
+            <h4>Algorithm</h4>
+            <ol>
+                <li>Read the cost matrix and the source.</li>
+                <li>Set distance of every node to 9999 (infinity) and source to 0.</li>
+                <li>Pick the unvisited node with the smallest distance.</li>
+                <li>Mark it visited.</li>
+                <li>For each neighbour, if distance[u] + cost is smaller, update it.</li>
+                <li>Repeat steps 3-5 for all nodes and print distances.</li>
+            </ol>
+            <h4>Dijkstra.java</h4>
+            <div class="code"><button class="cp">Copy</button>
+                <pre>import java.util.Scanner;
+
+public class Dijkstra {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print(&quot;Number of nodes: &quot;);
+        int n = sc.nextInt();
+        int[][] c = new int[n][n];
+        System.out.println(&quot;Enter cost matrix (0 = no link):&quot;);
+        for (int i = 0; i &lt; n; i++)
+            for (int j = 0; j &lt; n; j++)
+                c[i][j] = sc.nextInt();
+        System.out.print(&quot;Source node: &quot;);
+        int src = sc.nextInt();
+        int[] d = new int[n];
+        boolean[] done = new boolean[n];
+        for (int i = 0; i &lt; n; i++) d[i] = 9999;
+        d[src] = 0;
+        for (int count = 0; count &lt; n; count++) {
+            int u = -1;
+            for (int i = 0; i &lt; n; i++)
+                if (!done[i] &amp;&amp; (u == -1 || d[i] &lt; d[u])) u = i;
+            done[u] = true;
+            for (int v = 0; v &lt; n; v++)
+                if (c[u][v] &gt; 0 &amp;&amp; d[u] + c[u][v] &lt; d[v])
+                    d[v] = d[u] + c[u][v];
+        }
+        for (int i = 0; i &lt; n; i++)
+            System.out.println(&quot;Shortest distance &quot; + src + &quot; to &quot; + i + &quot; = &quot; + d[i]);
+    }
+}
+</pre>
+            </div>
+            <p class="cmd">javac Dijkstra.java<br>java Dijkstra</p>
+            <div class="io">
+                <div><b>Sample input</b>
+                    <pre>5
+0 10 0 5 0
+10 0 1 3 0
+0 1 0 0 6
+5 3 0 0 2
+0 0 6 2 0
+0
+</pre>
+                </div>
+                <div><b>Output</b>
+                    <pre>Number of nodes: Enter cost matrix (0 = no link):
+Source node: Shortest distance 0 to 0 = 0
+Shortest distance 0 to 1 = 8
+Shortest distance 0 to 2 = 9
+Shortest distance 0 to 3 = 5
+Shortest distance 0 to 4 = 7
+</pre>
+                </div>
+            </div>
+            <h4>How it works</h4>
+            <p><code>u</code> is the nearest unvisited node; <code>c[u][v] &gt; 0</code> checks a link exists; the
+                update line is the relaxation step.</p>
+            <h4>Viva questions</h4>
+            <p class='q'><b>Dijkstra is a ___ algorithm?</b><br>Greedy shortest-path.</p>
+            <p class='q'><b>Can it handle negative costs?</b><br>No.</p>
+            <p class='q'><b>Which routing uses it?</b><br>Link-state routing (OSPF).</p>
+            <p class='q'><b>Why 9999?</b><br>Stands for infinity.</p>
+            <p class='q'><b>Complexity of this version?</b><br>O(n&sup2;).</p>
+        </section>
+        <section id="e5">
+            <h2>Experiment 5: Broadcast Tree for a Subnet</h2>
+            <p class="aim"><b>Aim:</b> To obtain a broadcast tree for a subnet from a given source node.</p>
+            <h4>Concept</h4>
+            <p>Flooding a message on every link wastes bandwidth and creates duplicates. A broadcast (spanning) tree
+                connects all nodes from the source with no loops, so each node receives the packet exactly once, like a
+                phone-call chain where everyone calls new people only.</p>
+            <h4>Algorithm</h4>
+            <ol>
+                <li>Read the connection matrix and the source.</li>
+                <li>Put the source in a queue and mark it seen.</li>
+                <li>Take the first node u from the queue.</li>
+                <li>For every unseen neighbour v of u, mark it seen, add it to the queue and print u -> v.</li>
+                <li>Repeat until the queue is empty.</li>
+            </ol>
+            <h4>BroadcastTree.java</h4>
+            <div class="code"><button class="cp">Copy</button>
+                <pre>import java.util.Scanner;
+
+public class BroadcastTree {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print(&quot;Number of nodes: &quot;);
+        int n = sc.nextInt();
+        int[][] a = new int[n][n];
+        System.out.println(&quot;Enter connection matrix (1 = link, 0 = no link):&quot;);
+        for (int i = 0; i &lt; n; i++)
+            for (int j = 0; j &lt; n; j++)
+                a[i][j] = sc.nextInt();
+        System.out.print(&quot;Source node: &quot;);
+        int src = sc.nextInt();
+        boolean[] seen = new boolean[n];
+        int[] q = new int[n];
+        int f = 0, r = 0;
+        q[r++] = src;
+        seen[src] = true;
+        System.out.println(&quot;Broadcast tree (sender -&gt; receiver):&quot;);
+        while (f &lt; r) {
+            int u = q[f++];
+            for (int v = 0; v &lt; n; v++)
+                if (a[u][v] == 1 &amp;&amp; !seen[v]) {
+                    seen[v] = true;
+                    q[r++] = v;
+                    System.out.println(u + &quot; -&gt; &quot; + v);
+                }
+        }
+    }
+}
+</pre>
+            </div>
+            <p class="cmd">javac BroadcastTree.java<br>java BroadcastTree</p>
+            <div class="io">
+                <div><b>Sample input</b>
+                    <pre>6
+0 1 1 0 0 0
+1 0 1 1 0 0
+1 1 0 0 1 0
+0 1 0 0 1 1
+0 0 1 1 0 1
+0 0 0 1 1 0
+0
+</pre>
+                </div>
+                <div><b>Output</b>
+                    <pre>Number of nodes: Enter connection matrix (1 = link, 0 = no link):
+Source node: Broadcast tree (sender -&gt; receiver):
+0 -&gt; 1
+0 -&gt; 2
+1 -&gt; 3
+2 -&gt; 4
+3 -&gt; 5
+</pre>
+                </div>
+            </div>
+            <h4>How it works</h4>
+            <p>This is a breadth-first search; each printed edge is a branch of the tree. A 6-node network gives exactly
+                5 edges, one per node other than the source.</p>
+            <h4>Viva questions</h4>
+            <p class='q'><b>What is a broadcast tree?</b><br>A loop-free tree reaching all nodes from the source.</p>
+            <p class='q'><b>How many edges for n nodes?</b><br>n - 1.</p>
+            <p class='q'><b>Why not simple flooding?</b><br>Duplicates and wasted bandwidth.</p>
+            <p class='q'><b>Technique used here?</b><br>Breadth-first search.</p>
+            <p class='q'><b>Another name?</b><br>Spanning tree.</p>
+        </section>
+        <section id="e6">
+            <h2>Experiment 6: Distance Vector Routing</h2>
+            <p class="aim"><b>Aim:</b> To implement the distance vector routing algorithm and build the routing table of
+                every router.</p>
+            <h4>Concept</h4>
+            <p>Each router tells its neighbours the distance it knows to every destination. Each router keeps the best
+                of "my cost to neighbour + neighbour's cost to destination". After a few rounds everybody knows the
+                cheapest route, like asking friends for directions.</p>
+            <h4>Algorithm</h4>
+            <ol>
+                <li>Read the link costs (99 = no link).</li>
+                <li>Initial table = link costs; next hop = destination.</li>
+                <li>For router i, destination j, and each neighbour k, compute cost(i,k) + table(k,j).</li>
+                <li>If smaller than table(i,j), update it and set next hop = k.</li>
+                <li>Repeat for n rounds.</li>
+                <li>Print the routing table of each router.</li>
+            </ol>
+            <h4>DistanceVector.java</h4>
+            <div class="code"><button class="cp">Copy</button>
+                <pre>import java.util.Scanner;
+
+public class DistanceVector {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print(&quot;Number of routers: &quot;);
+        int n = sc.nextInt();
+        int[][] c = new int[n][n];
+        int[][] d = new int[n][n];
+        int[][] via = new int[n][n];
+        System.out.println(&quot;Enter cost matrix (99 = no link):&quot;);
+        for (int i = 0; i &lt; n; i++)
+            for (int j = 0; j &lt; n; j++) {
+                c[i][j] = sc.nextInt();
+                d[i][j] = c[i][j];
+                via[i][j] = j;
+            }
+        for (int round = 0; round &lt; n; round++)
+            for (int i = 0; i &lt; n; i++)
+                for (int j = 0; j &lt; n; j++)
+                    for (int k = 0; k &lt; n; k++)
+                        if (c[i][k] + d[k][j] &lt; d[i][j]) {
+                            d[i][j] = c[i][k] + d[k][j];
+                            via[i][j] = k;
+                        }
+        for (int i = 0; i &lt; n; i++) {
+            System.out.println(&quot;Routing table of router &quot; + i);
+            for (int j = 0; j &lt; n; j++)
+                System.out.println(&quot;  to &quot; + j + &quot;  cost &quot; + d[i][j] + &quot;  next hop &quot; + via[i][j]);
+        }
+    }
+}
+</pre>
+            </div>
+            <p class="cmd">javac DistanceVector.java<br>java DistanceVector</p>
+            <div class="io">
+                <div><b>Sample input</b>
+                    <pre>4
+0 2 99 1
+2 0 3 99
+99 3 0 4
+1 99 4 0
+</pre>
+                </div>
+                <div><b>Output</b>
+                    <pre>Number of routers: Enter cost matrix (99 = no link):
+Routing table of router 0
+  to 0  cost 0  next hop 0
+  to 1  cost 2  next hop 1
+  to 2  cost 5  next hop 1
+  to 3  cost 1  next hop 3
+Routing table of router 1
+  to 0  cost 2  next hop 0
+  to 1  cost 0  next hop 1
+  to 2  cost 3  next hop 2
+  to 3  cost 3  next hop 0
+Routing table of router 2
+  to 0  cost 5  next hop 1
+  to 1  cost 3  next hop 1
+  to 2  cost 0  next hop 2
+  to 3  cost 4  next hop 3
+Routing table of router 3
+  to 0  cost 1  next hop 0
+  to 1  cost 3  next hop 0
+  to 2  cost 4  next hop 2
+  to 3  cost 0  next hop 3
+</pre>
+                </div>
+            </div>
+            <h4>How it works</h4>
+            <p>The innermost <code>if</code> is the Bellman-Ford update. Router 1 to router 3 starts at 99 (no link) and
+                improves to a finite cost through a neighbour.</p>
+            <h4>Viva questions</h4>
+            <p class='q'><b>Algorithm behind DV?</b><br>Bellman-Ford.</p>
+            <p class='q'><b>What is exchanged?</b><br>The router's distance vector (costs to all destinations).</p>
+            <p class='q'><b>Famous DV problem?</b><br>Count-to-infinity.</p>
+            <p class='q'><b>Protocol example?</b><br>RIP.</p>
+            <p class='q'><b>Why 99?</b><br>Stands for infinity (no link).</p>
+        </section>
+        <section id="e7">
+            <h2>Experiment 7: Data Encryption and Decryption</h2>
+            <p class="aim"><b>Aim:</b> To encrypt and decrypt a message using a substitution (Caesar) cipher.</p>
+            <h4>Concept</h4>
+            <p>Encryption turns readable <b>plaintext</b> into unreadable <b>ciphertext</b> using a <b>key</b>;
+                decryption reverses it. In a Caesar cipher each letter moves forward by the key, so with key 3, A
+                becomes D. Like a secret code between friends.</p>
+            <h4>Algorithm</h4>
+            <ol>
+                <li>Read the text and the key.</li>
+                <li>For each letter, find its position (0-25).</li>
+                <li>Add the key and take modulo 26.</li>
+                <li>Convert back to a letter; keep non-letters unchanged.</li>
+                <li>To decrypt, shift by 26 - key.</li>
+            </ol>
+            <h4>Cipher.java</h4>
+            <div class="code"><button class="cp">Copy</button>
+                <pre>import java.util.Scanner;
+
+public class Cipher {
+    static String shift(String s, int k) {
+        String r = &quot;&quot;;
+        for (int i = 0; i &lt; s.length(); i++) {
+            char c = s.charAt(i);
+            if (Character.isLetter(c)) {
+                char base = Character.isUpperCase(c) ? &#x27;A&#x27; : &#x27;a&#x27;;
+                c = (char) ((c - base + k) % 26 + base);
+            }
+            r = r + c;
+        }
+        return r;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print(&quot;Enter text: &quot;);
+        String text = sc.nextLine();
+        System.out.print(&quot;Enter key (1-25): &quot;);
+        int key = sc.nextInt();
+        String enc = shift(text, key);
+        System.out.println(&quot;Encrypted: &quot; + enc);
+        System.out.println(&quot;Decrypted: &quot; + shift(enc, 26 - key));
+    }
+}
+</pre>
+            </div>
+            <p class="cmd">javac Cipher.java<br>java Cipher</p>
+            <div class="io">
+                <div><b>Sample input</b>
+                    <pre>Hello World
+3
+</pre>
+                </div>
+                <div><b>Output</b>
+                    <pre>Enter text: Enter key (1-25): Encrypted: Khoor Zruog
+Decrypted: Hello World
+</pre>
+                </div>
+            </div>
+            <h4>How it works</h4>
+            <p><code>c - base</code> gives the position, <code>% 26</code> wraps Z back to A, and <code>base</code>
+                keeps upper and lower case separate. One method <code>shift</code> does both jobs.</p>
+            <h4>Viva questions</h4>
+            <p class='q'><b>Plaintext?</b><br>Original readable message.</p>
+            <p class='q'><b>Ciphertext?</b><br>Encrypted message.</p>
+            <p class='q'><b>Is Caesar cipher secure?</b><br>No, only 25 possible keys.</p>
+            <p class='q'><b>Type of cipher?</b><br>Substitution cipher.</p>
+            <p class='q'><b>Decryption key here?</b><br>26 - key.</p>
+        </section>
+        <section id="e8">
+            <h2>Experiment 8: Leaky Bucket Congestion Control</h2>
+            <p class="aim"><b>Aim:</b> To implement congestion control using the leaky bucket algorithm.</p>
+            <h4>Concept</h4>
+            <p>Imagine a bucket with a small hole: water may be poured in bursts, but it drips out at a steady rate; if
+                the bucket overflows, the extra is lost. Likewise, bursty packets are smoothed to a constant output rate
+                and extra packets are dropped.</p>
+            <h4>Algorithm</h4>
+            <ol>
+                <li>Read bucket size, output rate and number of packets.</li>
+                <li>Set stored = 0.</li>
+                <li>For each packet: if stored + size exceeds the bucket size, drop it; else add it.</li>
+                <li>Send min(stored, rate) and subtract it from stored.</li>
+                <li>Print the amount sent and what is left.</li>
+                <li>Repeat for all packets.</li>
+            </ol>
+            <h4>LeakyBucket.java</h4>
+            <div class="code"><button class="cp">Copy</button>
+                <pre>import java.util.Scanner;
+
+public class LeakyBucket {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print(&quot;Bucket size: &quot;);
+        int cap = sc.nextInt();
+        System.out.print(&quot;Output rate per second: &quot;);
+        int rate = sc.nextInt();
+        System.out.print(&quot;Number of packets: &quot;);
+        int n = sc.nextInt();
+        int stored = 0;
+        for (int i = 1; i &lt;= n; i++) {
+            System.out.print(&quot;Size of packet &quot; + i + &quot;: &quot;);
+            int p = sc.nextInt();
+            if (stored + p &gt; cap)
+                System.out.println(&quot;Packet &quot; + i + &quot; (size &quot; + p + &quot;) dropped, bucket full&quot;);
+            else
+                stored = stored + p;
+            int sent = Math.min(stored, rate);
+            stored = stored - sent;
+            System.out.println(&quot;Sent &quot; + sent + &quot;, left in bucket &quot; + stored);
+        }
+    }
+}
+</pre>
+            </div>
+            <p class="cmd">javac LeakyBucket.java<br>java LeakyBucket</p>
+            <div class="io">
+                <div><b>Sample input</b>
+                    <pre>10
+3
+5
+4
+5
+6
+2
+8
+</pre>
+                </div>
+                <div><b>Output</b>
+                    <pre>Bucket size: Output rate per second: Number of packets: Size of packet 1: Sent 3, left in bucket 1
+Size of packet 2: Sent 3, left in bucket 3
+Size of packet 3: Sent 3, left in bucket 6
+Size of packet 4: Sent 3, left in bucket 5
+Size of packet 5: Packet 5 (size 8) dropped, bucket full
+Sent 3, left in bucket 2
+</pre>
+                </div>
+            </div>
+            <h4>How it works</h4>
+            <p>Dropped packets are those that do not fit in the remaining space. The output never exceeds the rate (3
+                per second here), even when large packets arrive.</p>
+            <h4>Viva questions</h4>
+            <p class='q'><b>Purpose?</b><br>Smooth bursty traffic to a constant rate.</p>
+            <p class='q'><b>What happens on overflow?</b><br>Extra packets are discarded.</p>
+            <p class='q'><b>Output rate?</b><br>Constant.</p>
+            <p class='q'><b>Difference from token bucket?</b><br>Token bucket allows bursts; leaky bucket does not.</p>
+            <p class='q'><b>Layer used at?</b><br>Network layer / traffic shaping.</p>
+        </section>
+        <section id="e9">
+            <h2>Experiment 9: Frame Sorting in Buffers</h2>
+            <p class="aim"><b>Aim:</b> To sort frames arriving out of order in a buffer using their sequence numbers.
+            </p>
+            <h4>Concept</h4>
+            <p>Frames can take different routes and arrive out of order. The receiver buffers them and arranges them by
+                sequence number before handing the data upward, like sorting numbered pages of a dropped book.</p>
+            <h4>Algorithm</h4>
+            <ol>
+                <li>Read the number of frames.</li>
+                <li>Read each frame's sequence number and data.</li>
+                <li>Compare neighbouring frames (bubble sort).</li>
+                <li>If the first has the bigger sequence number, swap both number and data.</li>
+                <li>Repeat until sorted.</li>
+                <li>Print the frames in order.</li>
+            </ol>
+            <h4>FrameSort.java</h4>
+            <div class="code"><button class="cp">Copy</button>
+                <pre>import java.util.Scanner;
+
+public class FrameSort {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print(&quot;Number of frames: &quot;);
+        int n = sc.nextInt();
+        int[] seq = new int[n];
+        String[] data = new String[n];
+        for (int i = 0; i &lt; n; i++) {
+            System.out.print(&quot;Frame &quot; + (i + 1) + &quot; sequence number and data: &quot;);
+            seq[i] = sc.nextInt();
+            data[i] = sc.next();
+        }
+        for (int i = 0; i &lt; n - 1; i++)
+            for (int j = 0; j &lt; n - 1 - i; j++)
+                if (seq[j] &gt; seq[j + 1]) {
+                    int t = seq[j]; seq[j] = seq[j + 1]; seq[j + 1] = t;
+                    String s = data[j]; data[j] = data[j + 1]; data[j + 1] = s;
+                }
+        System.out.println(&quot;Frames in correct order:&quot;);
+        for (int i = 0; i &lt; n; i++)
+            System.out.println(seq[i] + &quot; &quot; + data[i]);
+    }
+}
+</pre>
+            </div>
+            <p class="cmd">javac FrameSort.java<br>java FrameSort</p>
+            <div class="io">
+                <div><b>Sample input</b>
+                    <pre>5
+3 THE
+1 NETWORKS
+5 LAB
+2 ARE
+4 FUN
+</pre>
+                </div>
+                <div><b>Output</b>
+                    <pre>Number of frames: Frame 1 sequence number and data: Frame 2 sequence number and data: Frame 3 sequence number and data: Frame 4 sequence number and data: Frame 5 sequence number and data: Frames in correct order:
+1 NETWORKS
+2 ARE
+3 THE
+4 FUN
+5 LAB
+</pre>
+                </div>
+            </div>
+            <h4>How it works</h4>
+            <p>The two arrays are swapped together so each data item stays with its sequence number. The sorted data
+                reads NETWORKS ARE FUN THE LAB? Check: the order follows sequence numbers 1 to 5 exactly as printed.</p>
+            <h4>Viva questions</h4>
+            <p class='q'><b>Why sort frames?</b><br>They may arrive out of order.</p>
+            <p class='q'><b>What decides the order?</b><br>Sequence number.</p>
+            <p class='q'><b>Sorting method used?</b><br>Bubble sort.</p>
+            <p class='q'><b>Where is the buffer?</b><br>At the receiver.</p>
+            <p class='q'><b>What if a frame is missing?</b><br>It is requested again (retransmission).</p>
+        </section>
+        <section id="e10">
+            <h2>Experiment 10: Wireshark</h2>
+            <p class="aim"><b>Aim:</b> To capture, view and analyse network packets using Wireshark.</p>
+            <h4>Concept</h4>
+            <p>Wireshark is a packet analyser: it listens on a network interface and shows every packet with its
+                protocol layers, like a recorder for network conversations.</p>
+            <h4>Install and start (Windows)</h4>
+            <ol>
+                <li>Download Wireshark from wireshark.org and install it with Npcap (accept the defaults).</li>
+                <li>Open Wireshark from the Start menu.</li>
+                <li>The home screen lists interfaces (Wi-Fi, Ethernet) with live activity graphs.</li>
+                <li>Double-click the active interface to start capturing; the red square button stops it.</li>
+            </ol>
+            <h4>Generate and view traffic</h4>
+            <pre class="plain">ping google.com
+nslookup google.com</pre>
+            <p>Open a website too. The top pane lists packets (No., Time, Source, Destination, Protocol, Info), the
+                middle pane shows the layers (Frame, Ethernet, IP, TCP/UDP) and the bottom pane shows raw bytes.</p>
+            <h4>Display filters (type in the filter bar and press Enter)</h4>
+            <table>
+                <tr>
+                    <th>Filter</th>
+                    <th>Shows</th>
+                </tr>
+                <tr>
+                    <td>icmp</td>
+                    <td>ping packets</td>
+                </tr>
+                <tr>
+                    <td>tcp / udp</td>
+                    <td>TCP or UDP only</td>
+                </tr>
+                <tr>
+                    <td>dns</td>
+                    <td>DNS queries and answers</td>
+                </tr>
+                <tr>
+                    <td>http</td>
+                    <td>HTTP traffic</td>
+                </tr>
+                <tr>
+                    <td>ip.addr == 192.168.1.5</td>
+                    <td>packets to or from that IP</td>
+                </tr>
+                <tr>
+                    <td>tcp.port == 443</td>
+                    <td>traffic on port 443</td>
+                </tr>
+            </table>
+            <h4>Statistics</h4>
+            <p>Statistics menu: <b>Capture File Properties</b> (totals), <b>Protocol Hierarchy</b> (percentage per
+                protocol), <b>Conversations</b> and <b>Endpoints</b> (who talked to whom), <b>I/O Graphs</b> (traffic
+                over time). Save the capture with File &gt; Save As (.pcapng).</p>
+            <h4>Viva questions</h4>
+            <p class='q'><b>What is Wireshark?</b><br>A packet capture and analysis tool.</p>
+            <p class='q'><b>Capture filter vs display filter?</b><br>Capture filter limits what is recorded; display
+                filter hides packets already captured.</p>
+            <p class='q'><b>File format?</b><br>pcapng.</p>
+            <p class='q'><b>Which filter shows ping?</b><br>icmp.</p>
+            <p class='q'><b>What is promiscuous mode?</b><br>NIC accepts all packets seen on the network, not only its
+                own.</p>
+        </section>
+        <section id="e11">
+            <h2>Experiment 11: OS Detection with Nmap</h2>
+            <p class="aim"><b>Aim:</b> To detect the operating system of a host using Nmap.</p>
+            <h4>Concept</h4>
+            <p>Nmap sends specially crafted packets and compares the replies (TTL, window size, TCP options) with a
+                database of known operating system fingerprints. Scan only your own machines or hosts you have
+                permission to test; <b>scanme.nmap.org</b> is provided for practice.</p>
+            <h4>Install and run (Windows)</h4>
+            <ol>
+                <li>Download the installer from nmap.org and install it (it includes Npcap).</li>
+                <li>Open Command Prompt as Administrator (OS detection needs it).</li>
+                <li>Find the target IP with <code>ipconfig</code> or use a permitted host.</li>
+            </ol>
+            <pre class="plain">nmap -O 192.168.1.1
+nmap -O --osscan-guess 192.168.1.1
+nmap -sV -O scanme.nmap.org
+nmap -A 192.168.1.1</pre>
+            <p>The result lists open ports, then <b>Running</b>, <b>OS CPE</b>, <b>OS details</b> (the best guess) and
+                <b>Network Distance</b>. If Nmap cannot be sure it prints aggressive guesses with percentages. Your
+                output depends on your target, so record your own screenshot for the lab record.
+            </p>
+            <table>
+                <tr>
+                    <th>Option</th>
+                    <th>Meaning</th>
+                </tr>
+                <tr>
+                    <td>-O</td>
+                    <td>OS detection</td>
+                </tr>
+                <tr>
+                    <td>-sV</td>
+                    <td>service version detection</td>
+                </tr>
+                <tr>
+                    <td>-A</td>
+                    <td>OS, version, scripts, traceroute</td>
+                </tr>
+                <tr>
+                    <td>--osscan-guess</td>
+                    <td>guess more aggressively</td>
+                </tr>
+            </table>
+            <h4>Viva questions</h4>
+            <p class='q'><b>What is Nmap?</b><br>A network scanner for host, port and OS discovery.</p>
+            <p class='q'><b>Option for OS detection?</b><br>-O</p>
+            <p class='q'><b>How does it detect OS?</b><br>TCP/IP stack fingerprinting.</p>
+            <p class='q'><b>Why run as administrator?</b><br>Raw packets need elevated privileges.</p>
+            <p class='q'><b>What does -sV do?</b><br>Detects service versions on open ports.</p>
+        </section>
+        <section id="e12">
+            <h2>Experiment 12: NS2 Network Simulation</h2>
+            <p class="aim"><b>Aim:</b> To simulate a network in NS2 and analyse packet drops, throughput and congestion.
+            </p>
+            <h4>Concept</h4>
+            <p>NS2 is a network simulator. You describe nodes, links, traffic and timing in a Tcl script; NS2 runs it
+                and writes a trace file (<code>out.tr</code>) and an animation file (<code>out.nam</code>). You then
+                analyse the trace with awk. Here a TCP flow (n0) and a UDP/CBR flow (n1) share a slow 1 Mb bottleneck
+                link to n3, which causes congestion and drops.</p>
+            <h4>Install and run</h4>
+            <p>NS2 runs on Linux. On Windows use WSL or an Ubuntu virtual machine.</p>
+            <pre class="plain">sudo apt update
+sudo apt install ns2 nam gawk gnuplot
+ns lab.tcl
+nam out.nam</pre>
+            <h4>lab.tcl</h4>
+            <div class="code"><button class="cp">Copy</button>
+                <pre>set ns [new Simulator]
+set tf [open out.tr w]
+$ns trace-all $tf
+set nf [open out.nam w]
+$ns namtrace-all $nf
+
+set n0 [$ns node]
+set n1 [$ns node]
+set n2 [$ns node]
+set n3 [$ns node]
+$ns duplex-link $n0 $n2 2Mb 10ms DropTail
+$ns duplex-link $n1 $n2 2Mb 10ms DropTail
+$ns duplex-link $n2 $n3 1Mb 20ms DropTail
+$ns queue-limit $n2 $n3 5
+
+set tcp [new Agent/TCP]
+$ns attach-agent $n0 $tcp
+set sink [new Agent/TCPSink]
+$ns attach-agent $n3 $sink
+$ns connect $tcp $sink
+set ftp [new Application/FTP]
+$ftp attach-agent $tcp
+
+set udp [new Agent/UDP]
+$ns attach-agent $n1 $udp
+set null [new Agent/Null]
+$ns attach-agent $n3 $null
+$ns connect $udp $null
+set cbr [new Application/Traffic/CBR]
+$cbr attach-agent $udp
+$cbr set rate_ 1Mb
+
+proc finish {} {
+    global ns tf nf
+    $ns flush-trace
+    close $tf
+    close $nf
+    exit 0
+}
+$ns at 0.1 &quot;$ftp start&quot;
+$ns at 0.1 &quot;$cbr start&quot;
+$ns at 5.0 &quot;$ftp stop&quot;
+$ns at 5.0 &quot;$cbr stop&quot;
+$ns at 5.1 &quot;finish&quot;
+$ns run
+</pre>
+            </div>
+            <p>Trace line format: <code>event time from-node to-node type size flags fid src dst seq pktid</code>.
+                Events: <b>+</b> enqueue, <b>-</b> dequeue, <b>r</b> receive, <b>d</b> drop.</p>
+            <h4>Analysis commands</h4>
+            <pre class="plain"># total packets dropped
+awk &#x27;$1==&quot;d&quot;&#x27; out.tr | wc -l
+
+# drops by TCP and by UDP (cbr)
+awk &#x27;$1==&quot;d&quot; &amp;&amp; $5==&quot;tcp&quot;{t++} $1==&quot;d&quot; &amp;&amp; $5==&quot;cbr&quot;{u++} END{print &quot;TCP drops:&quot;,t+0,&quot;UDP drops:&quot;,u+0}&#x27; out.tr
+
+# throughput at node 3 (kbps) over 5 seconds
+awk &#x27;$1==&quot;r&quot; &amp;&amp; $4==3 {b+=$6} END{print b*8/5/1000, &quot;kbps&quot;}&#x27; out.tr
+
+# drops per second, for plotting congestion
+awk &#x27;$1==&quot;d&quot;{c[int($2)]++} END{for(t in c) print t, c[t]}&#x27; out.tr | sort -n &gt; drops.txt
+gnuplot -persist -e &quot;plot &#x27;drops.txt&#x27; with linespoints&quot;</pre>
+            <p><b>Data rate vs throughput:</b> data rate is what the sources offer (about 1 Mb CBR plus TCP); throughput
+                is what actually reaches n3, limited by the 1 Mb bottleneck, so throughput is lower when drops occur.
+                <b>Different source/destination:</b> change which nodes the agents attach to (for example attach the UDP
+                source to n0 and the sink to n3) and rerun to compare congestion. Your numbers come from your own run,
+                so note them from your terminal.
+            </p>
+            <h4>Viva questions</h4>
+            <p class='q'><b>What is NS2?</b><br>A discrete-event network simulator using Tcl and C++.</p>
+            <p class='q'><b>Output files?</b><br>Trace file (.tr) and NAM file (.nam).</p>
+            <p class='q'><b>What does event d mean?</b><br>Packet dropped.</p>
+            <p class='q'><b>Why do drops occur?</b><br>Queue (buffer) overflow due to congestion.</p>
+            <p class='q'><b>Throughput vs data rate?</b><br>Throughput is data actually delivered; data rate is offered
+                load.</p>
+        </section>
+    </main>
+    <script>document.querySelectorAll('.cp').forEach(b => b.onclick = () => {const t = b.nextElementSibling.innerText; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => {b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1200)}, () => { })});</script>
+</body>
+
+</html>
