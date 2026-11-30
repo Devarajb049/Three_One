@@ -28,11 +28,9 @@ This repository helps students access subject-wise notes, lecture materials, que
 | Resource | Description |
 |:---|:---|
 | [III - I SYLLABUS.pdf](./III%20-%20I%20SYLLABUS.pdf) | Official 3-1 syllabus PDF |
-| [R23 CSE Syllabus – III Year.html](./R23%20CSE%20Syllabus%20%E2%80%93%20III%20Year.html) | Interactive R23 III Year CSE syllabus |
+| [R23 CSE Syllabus – III Year](https://devarajb049.github.io/Three_One/R23%20CSE%20Syllabus%20%E2%80%93%20III%20Year.html) | Interactive R23 III Year CSE syllabus — Live Preview |
 | [Academic Calendar 2026-27](./UGC-Autonomous%20Academic%20Calendar%202026-27%20For%20B.Tech%20III%20Year%20I%20%26%20II%20Semesters.pdf) | UGC-Autonomous academic calendar |
-| [AI Lab – 12 Python Experiments](./AI%20Lab%2012%20Python%20Experiments.html) | Python laboratory experiments (`23CSE208`) |
-
----
+| [AI Lab – 12 Python Experiments](https://devarajb049.github.io/Three_One/AI%20Lab%2012%20Python%20Experiments.html) | Python laboratory experiments (`23CSE208`) — Live Preview |
 
 ## 🗂️ Repository Structure
 
